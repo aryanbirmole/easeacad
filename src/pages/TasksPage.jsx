@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '../components/common/Navbar';
 import Sidebar from '../components/common/Sidebar';
 import { getSubjects } from '../api/subjects';
@@ -22,6 +23,7 @@ function TasksPage() {
   const { showToast } = useToast();
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState('pending');
+  const [hoveredTaskId, setHoveredTaskId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -96,7 +98,7 @@ function TasksPage() {
           <div className="tasks-page-header">
             <div>
               <h1 className="tasks-page-heading">All Tasks</h1>
-              <p className="tasks-page-subtitle">Track assignments across all your courses</p>
+              <p className="tasks-page-subtitle">Hover a task to preview context, or check off directly</p>
             </div>
             <div className="tasks-filter-bar" role="tablist" aria-label="Filter tasks">
               {[
@@ -129,8 +131,14 @@ function TasksPage() {
                 const done = task.status === 'completed';
                 const overdue = !done && isOverdue(task.due_date);
                 const color = task.subject_color || '#3985c6';
+                const isHovered = hoveredTaskId === task.id;
                 return (
-                  <li key={task.id} className={`global-task-row ${done ? 'done' : ''}`}>
+                  <li
+                    key={task.id}
+                    className={`global-task-row ${done ? 'done' : ''}`}
+                    onMouseEnter={() => setHoveredTaskId(task.id)}
+                    onMouseLeave={() => setHoveredTaskId(null)}
+                  >
                     <div className="global-task-left">
                       <input
                         type="checkbox"
@@ -141,6 +149,7 @@ function TasksPage() {
                       />
                       <span className="global-task-title">{task.title}</span>
                     </div>
+
                     <div className="global-task-right">
                       <button
                         type="button"
@@ -160,6 +169,32 @@ function TasksPage() {
                         </span>
                       )}
                     </div>
+
+                    <AnimatePresence>
+                      {isHovered && (
+                        <motion.div
+                          className="task-hover-preview"
+                          initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.95 }}
+                          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ borderColor: `${color}50` }}
+                        >
+                          <div className="task-preview-bar" style={{ backgroundColor: color }} />
+                          <div className="task-preview-body">
+                            <span className="task-preview-kicker font-mono" style={{ color }}>
+                              {task.subject_name} · {done ? 'COMPLETED' : overdue ? 'OVERDUE' : 'ACTIVE'}
+                            </span>
+                            <strong className="task-preview-title">{task.title}</strong>
+                            <span className="task-preview-meta">
+                              {task.due_date
+                                ? `Due ${new Date(task.due_date).toLocaleDateString()}`
+                                : 'No due date set'}
+                            </span>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </li>
                 );
               })}
