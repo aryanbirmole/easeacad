@@ -1,18 +1,12 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getSubjects } from '../../api/subjects';
 import Icon from './Icon';
 import './Sidebar.css';
 
 function Sidebar({ isOpen, onClose }) {
-  const [isDark, setIsDark] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark');
-
-  const handleThemeToggle = () => {
-    const theme = isDark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    setIsDark(theme === 'dark');
-  };
+  const [courses, setCourses] = useState([]);
 
   const todayFormatted = new Date().toLocaleDateString('en-US', {
     weekday: 'short',
@@ -25,6 +19,20 @@ function Sidebar({ isOpen, onClose }) {
   const [timerMode, setTimerMode] = useState('focus');
   const [showTimer, setShowTimer] = useState(false);
   const [timerNotice, setTimerNotice] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    getSubjects()
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setCourses(data.slice(0, 6));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -83,32 +91,62 @@ function Sidebar({ isOpen, onClose }) {
     <>
       <div className={`sidebar-overlay ${isOpen ? 'active' : ''}`} onClick={onClose} />
       <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
-        <div className="sidebar-nav">
-          <div className="sidebar-section-title">Workspace</div>
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) => (isActive ? 'sidebar-link active active-dashboard' : 'sidebar-link')}
-            onClick={onClose}
-          >
-            <Icon name="dashboard" size={18} />
-            <span>Dashboard</span>
-          </NavLink>
-          <NavLink
-            to="/subjects"
-            className={({ isActive }) => (isActive ? 'sidebar-link active active-courses' : 'sidebar-link')}
-            onClick={onClose}
-          >
-            <Icon name="bookOpen" size={18} />
-            <span>Courses</span>
-          </NavLink>
-          <NavLink
-            to="/tasks"
-            className={({ isActive }) => (isActive ? 'sidebar-link active active-tasks' : 'sidebar-link')}
-            onClick={onClose}
-          >
-            <Icon name="listChecks" size={18} />
-            <span>Tasks</span>
-          </NavLink>
+        <div className="sidebar-scroll-area">
+          <div className="sidebar-nav">
+            <div className="sidebar-section-title">Workspace</div>
+            <NavLink
+              to="/dashboard"
+              className={({ isActive }) => (isActive ? 'sidebar-link active active-dashboard' : 'sidebar-link')}
+              onClick={onClose}
+            >
+              <Icon name="dashboard" size={18} />
+              <span>Overview</span>
+            </NavLink>
+            <NavLink
+              to="/subjects"
+              className={({ isActive }) => (isActive ? 'sidebar-link active active-courses' : 'sidebar-link')}
+              onClick={onClose}
+            >
+              <Icon name="bookOpen" size={18} />
+              <span>Courses</span>
+            </NavLink>
+            <NavLink
+              to="/tasks"
+              className={({ isActive }) => (isActive ? 'sidebar-link active active-tasks' : 'sidebar-link')}
+              onClick={onClose}
+            >
+              <Icon name="listChecks" size={18} />
+              <span>All Tasks</span>
+            </NavLink>
+            <NavLink
+              to="/calendar"
+              className={({ isActive }) => (isActive ? 'sidebar-link active active-calendar' : 'sidebar-link')}
+              onClick={onClose}
+            >
+              <Icon name="calendar" size={18} />
+              <span>Calendar</span>
+            </NavLink>
+          </div>
+
+          {courses.length > 0 && (
+            <div className="sidebar-nav sidebar-courses-group">
+              <div className="sidebar-section-title">Quick Jump</div>
+              {courses.map((course) => (
+                <NavLink
+                  key={course.id}
+                  to={`/subjects/${course.id}`}
+                  className={({ isActive }) => (isActive ? 'sidebar-course-link active' : 'sidebar-course-link')}
+                  onClick={onClose}
+                >
+                  <span
+                    className="sidebar-course-dot"
+                    style={{ backgroundColor: course.color || 'var(--color-ui-accent-primary)' }}
+                  />
+                  <span className="sidebar-course-name">{course.name}</span>
+                </NavLink>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="sidebar-footer">
@@ -193,11 +231,6 @@ function Sidebar({ isOpen, onClose }) {
               )}
             </AnimatePresence>
           </div>
-
-          <button className="sidebar-theme-btn" type="button" onClick={handleThemeToggle}>
-            <Icon name={isDark ? 'sun' : 'moon'} size={16} />
-            <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
-          </button>
         </div>
       </aside>
     </>

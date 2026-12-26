@@ -3,18 +3,68 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  flex: 0 0 220px;
-  width: 220px;
-  padding: 24px 16px;
+  flex: 0 0 228px;
+  width: 228px;
+  padding: 20px 14px;
   background-color: var(--card-bg);
   border-right: 1px solid var(--color-border);
   min-height: calc(100vh - 61px);
+  gap: 18px;
+}
+
+.sidebar-scroll-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.sidebar-courses-group {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.sidebar-course-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sidebar-course-link:hover {
+  background-color: var(--color-hover-bg);
+  color: var(--color-text-main);
+}
+
+.sidebar-course-link.active {
+  background-color: var(--color-hover-bg);
+  color: var(--color-text-main);
+  font-weight: 600;
+}
+
+.sidebar-course-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sidebar-course-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sidebar-section-title {
@@ -85,6 +135,15 @@
 
 .sidebar-link.active.active-tasks svg {
   color: var(--color-ui-accent-tertiary);
+}
+
+.sidebar-link.active.active-calendar {
+  background-color: var(--color-accent-orange-soft);
+  color: var(--color-accent-orange);
+}
+
+.sidebar-link.active.active-calendar svg {
+  color: var(--color-accent-orange);
 }
 
 .sidebar-link.active svg {
