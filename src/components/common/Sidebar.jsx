@@ -85,6 +85,14 @@ function Sidebar({ isOpen, onClose }) {
             <Icon name="bookOpen" size={18} />
             <span>Courses</span>
           </NavLink>
+          <NavLink
+            to="/tasks"
+            className={({ isActive }) => (isActive ? 'sidebar-link active active-tasks' : 'sidebar-link')}
+            onClick={onClose}
+          >
+            <Icon name="listChecks" size={18} />
+            <span>Tasks</span>
+          </NavLink>
         </div>
 
         <div className="sidebar-footer">

@@ -1,0 +1,174 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Navbar from '../components/common/Navbar';
+import Sidebar from '../components/common/Sidebar';
+import { getSubjects } from '../api/subjects';
+import { getTasks, updateTask } from '../api/tasks';
+import { useToast } from '../context/ToastContext';
+import '../styles/layout.css';
+import './TasksPage.css';
+
+function isOverdue(dueDate) {
+  if (!dueDate) return false;
+  const target = new Date(dueDate);
+  const today = new Date();
+  target.setHours(0, 0, 0, 0);
+  today.setHours(0, 0, 0, 0);
+  return target < today;
+}
+
+function TasksPage() {
+  const navigate = useNavigate();
+  const { showToast } = useToast();
+  const [tasks, setTasks] = useState([]);
+  const [filter, setFilter] = useState('pending');
+  const [loading, setLoading] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    const loadAllTasks = async () => {
+      try {
+        const subjects = await getSubjects();
+        const nested = await Promise.all(
+          subjects.map(async (subject) => {
+            try {
+              const items = await getTasks(subject.id);
+              return items.map((task) => ({
+                ...task,
+                subject_name: subject.name,
+                subject_color: subject.color,
+              }));
+            } catch {
+              return [];
+            }
+          })
+        );
+        const flat = nested.flat().sort((a, b) => {
+          if (!a.due_date && !b.due_date) return 0;
+          if (!a.due_date) return 1;
+          if (!b.due_date) return -1;
+          return new Date(a.due_date) - new Date(b.due_date);
+        });
+        setTasks(flat);
+      } catch (err) {
+        console.error(err);
+        showToast('Could not load tasks.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadAllTasks();
+  }, [showToast]);
+
+  const handleToggle = async (task) => {
+    const nextStatus = task.status === 'completed' ? 'pending' : 'completed';
+    setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, status: nextStatus } : t)));
+    try {
+      await updateTask(task.id, { status: nextStatus });
+      showToast(nextStatus === 'completed' ? 'Task completed' : 'Task reopened', 'success');
+    } catch (err) {
+      console.error(err);
+      setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, status: task.status } : t)));
+      showToast('Could not update task.', 'error');
+    }
+  };
+
+  const filteredTasks = tasks.filter((t) => {
+    if (filter === 'pending') return t.status !== 'completed';
+    if (filter === 'overdue') return t.status !== 'completed' && isOverdue(t.due_date);
+    if (filter === 'completed') return t.status === 'completed';
+    return true;
+  });
+
+  const counts = {
+    all: tasks.length,
+    pending: tasks.filter((t) => t.status !== 'completed').length,
+    overdue: tasks.filter((t) => t.status !== 'completed' && isOverdue(t.due_date)).length,
+    completed: tasks.filter((t) => t.status === 'completed').length,
+  };
+
+  return (
+    <div>
+      <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
+      <div className="page-layout">
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        <div className="page-content">
+          <div className="tasks-page-header">
+            <div>
+              <h1 className="tasks-page-heading">All Tasks</h1>
+              <p className="tasks-page-subtitle">Track assignments across all your courses</p>
+            </div>
+            <div className="tasks-filter-bar" role="tablist" aria-label="Filter tasks">
+              {[
+                { id: 'pending', label: `Pending (${counts.pending})` },
+                { id: 'overdue', label: `Overdue (${counts.overdue})` },
+                { id: 'completed', label: `Completed (${counts.completed})` },
+                { id: 'all', label: `All (${counts.all})` },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === tab.id}
+                  className={`tasks-filter-btn ${filter === tab.id ? 'active' : ''}`}
+                  onClick={() => setFilter(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {loading ? (
+            <p className="tasks-page-empty">Loading tasks...</p>
+          ) : filteredTasks.length === 0 ? (
+            <p className="tasks-page-empty">No tasks match this filter.</p>
+          ) : (
+            <ul className="global-tasks-list">
+              {filteredTasks.map((task) => {
+                const done = task.status === 'completed';
+                const overdue = !done && isOverdue(task.due_date);
+                const color = task.subject_color || '#3985c6';
+                return (
+                  <li key={task.id} className={`global-task-row ${done ? 'done' : ''}`}>
+                    <div className="global-task-left">
+                      <input
+                        type="checkbox"
+                        className="global-task-check"
+                        checked={done}
+                        aria-label={`Mark ${task.title} as ${done ? 'pending' : 'completed'}`}
+                        onChange={() => handleToggle(task)}
+                      />
+                      <span className="global-task-title">{task.title}</span>
+                    </div>
+                    <div className="global-task-right">
+                      <button
+                        type="button"
+                        className="global-task-course"
+                        style={{
+                          color,
+                          backgroundColor: `${color}14`,
+                          borderColor: `${color}30`,
+                        }}
+                        onClick={() => navigate(`/subjects/${task.subject_id}`)}
+                      >
+                        {task.subject_name}
+                      </button>
+                      {task.due_date && (
+                        <span className={`global-task-due ${overdue ? 'overdue' : ''}`}>
+                          {new Date(task.due_date).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default TasksPage;

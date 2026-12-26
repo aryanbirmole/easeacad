@@ -16,6 +16,7 @@ import TaskFormModal from '../components/tasks/TaskFormModal';
 import { getImportantDates, updateImportantDate, deleteImportantDate } from '../api/importantDates';
 import ImportantDatesSection from '../components/importantDates/ImportantDatesSection';
 import ImportantDateFormModal from '../components/importantDates/ImportantDateFormModal';
+import { useToast } from '../context/ToastContext';
 
 function groupByTag(notes) {
   const groups = {};
@@ -31,6 +32,7 @@ function groupByTag(notes) {
 function SubjectDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { showToast } = useToast();
   const [subject, setSubject] = useState(null);
   const [notes, setNotes] = useState([]);
   const [tasks, setTasks] = useState([]);
@@ -128,8 +130,14 @@ function SubjectDetailPage() {
 
   const handleToggleDate = async (date) => {
     const newDone = !date.is_done;
-    await updateImportantDate(date.id, { is_done: newDone });
-    setDates(dates.map(d => d.id === date.id ? { ...d, is_done: newDone } : d));
+    setDates((prev) => prev.map((d) => (d.id === date.id ? { ...d, is_done: newDone } : d)));
+    try {
+      await updateImportantDate(date.id, { is_done: newDone });
+    } catch (err) {
+      console.error(err);
+      setDates((prev) => prev.map((d) => (d.id === date.id ? { ...d, is_done: date.is_done } : d)));
+      showToast('Could not update date status.', 'error');
+    }
   };
 
   const handleDeleteDate = async (dateId) => {

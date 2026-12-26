@@ -78,6 +78,15 @@
   color: var(--color-ui-accent-secondary);
 }
 
+.sidebar-link.active.active-tasks {
+  background-color: var(--color-ui-accent-tertiary-soft);
+  color: var(--color-ui-accent-tertiary);
+}
+
+.sidebar-link.active.active-tasks svg {
+  color: var(--color-ui-accent-tertiary);
+}
+
 .sidebar-link.active svg {
   color: var(--color-ui-accent-primary);
 }
