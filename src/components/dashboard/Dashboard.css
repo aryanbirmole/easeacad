@@ -22,7 +22,6 @@
   font-size: 14.5px;
 }
 
-/* Dynamic Summary Grid */
 .dashboard-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -48,45 +47,39 @@
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Card 1: Courses (Academic Blue Wash) */
 .summary-card.card-courses {
-  background: linear-gradient(180deg, rgba(57, 133, 198, 0.07) 0%, var(--card-bg) 100%);
-  border-color: rgba(57, 133, 198, 0.3);
+  background: linear-gradient(180deg, rgba(57, 133, 198, 0.06) 0%, var(--card-bg) 100%);
+  border-color: rgba(57, 133, 198, 0.28);
 }
 
 .summary-card.card-courses:hover {
   border-color: #3985c6;
-  box-shadow: 0 8px 24px -4px rgba(57, 133, 198, 0.16);
 }
 
 .count-courses {
   color: #3985c6;
 }
 
-/* Card 2: Tasks (Warm Amber Wash) */
 .summary-card.card-tasks {
-  background: linear-gradient(180deg, rgba(229, 138, 53, 0.07) 0%, var(--card-bg) 100%);
-  border-color: rgba(229, 138, 53, 0.3);
+  background: linear-gradient(180deg, rgba(229, 138, 53, 0.06) 0%, var(--card-bg) 100%);
+  border-color: rgba(229, 138, 53, 0.28);
 }
 
 .summary-card.card-tasks:hover {
   border-color: #e58a35;
-  box-shadow: 0 8px 24px -4px rgba(229, 138, 53, 0.16);
 }
 
 .count-tasks {
   color: #ea580c;
 }
 
-/* Card 3: Overdue (Coral Red Alert Wash) */
 .summary-card.card-overdue.card-warning {
-  background: linear-gradient(180deg, rgba(220, 76, 76, 0.08) 0%, var(--card-bg) 100%);
+  background: linear-gradient(180deg, rgba(220, 76, 76, 0.07) 0%, var(--card-bg) 100%);
   border-color: rgba(220, 76, 76, 0.3);
 }
 
 .summary-card.card-overdue.card-warning:hover {
   border-color: #dc4c4c;
-  box-shadow: 0 8px 24px -4px rgba(220, 76, 76, 0.18);
 }
 
 .count-overdue {
@@ -94,8 +87,8 @@
 }
 
 .summary-card.card-overdue.card-success {
-  background: linear-gradient(180deg, rgba(77, 155, 98, 0.07) 0%, var(--card-bg) 100%);
-  border-color: rgba(77, 155, 98, 0.3);
+  background: linear-gradient(180deg, rgba(77, 155, 98, 0.06) 0%, var(--card-bg) 100%);
+  border-color: rgba(77, 155, 98, 0.28);
 }
 
 .summary-card.card-overdue.card-success:hover {
@@ -130,30 +123,30 @@
 }
 
 .summary-card-icon.icon-courses {
-  background-color: rgba(57, 133, 198, 0.15);
+  background-color: rgba(57, 133, 198, 0.14);
   color: #3985c6;
 }
 
 .summary-card-icon.icon-tasks {
-  background-color: rgba(229, 138, 53, 0.15);
+  background-color: rgba(229, 138, 53, 0.14);
   color: #e58a35;
 }
 
 .summary-card-icon.icon-overdue {
-  background-color: rgba(220, 76, 76, 0.15);
+  background-color: rgba(220, 76, 76, 0.14);
   color: #dc4c4c;
 }
 
 .card-success .summary-card-icon.icon-overdue {
-  background-color: rgba(77, 155, 98, 0.15);
+  background-color: rgba(77, 155, 98, 0.14);
   color: #16a34a;
 }
 
 .summary-card-count {
-  font-size: 2.35rem;
-  font-weight: 800;
+  font-size: 2.25rem;
+  font-weight: 700;
   line-height: 1.05;
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
   letter-spacing: -0.03em;
 }
 
@@ -162,27 +155,6 @@
   color: var(--color-text-muted);
 }
 
-.summary-card-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border-subtle);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-}
-
-.action-arrow {
-  transition: transform 0.14s ease;
-}
-
-.summary-card:hover .action-arrow {
-  transform: translateX(3px);
-}
-
-/* Upcoming & This Week Sections */
 .dashboard-upcoming,
 .dashboard-this-week {
   box-sizing: border-box;
@@ -194,7 +166,6 @@
   box-shadow: var(--shadow-card);
   padding: 22px 24px;
   margin-bottom: 20px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .dashboard-section-header {
@@ -221,19 +192,8 @@
   color: var(--color-text-muted);
 }
 
-.section-badge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: var(--color-ui-accent-primary-soft);
-  color: var(--color-ui-accent-primary);
-  border: 1px solid rgba(37, 99, 235, 0.2);
-  white-space: nowrap;
-}
-
 .dashboard-subheading {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--color-text-muted);
   text-transform: uppercase;
@@ -255,20 +215,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 44px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-ui-accent-primary);
   border-radius: var(--radius-md);
   padding: 10px 14px;
   cursor: pointer;
   font-size: 14px;
-  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .dashboard-list-item:hover {
   background: var(--color-hover-bg);
-  transform: translateX(2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-color: var(--color-text-muted);
 }
 
 .item-main {
@@ -279,14 +238,29 @@
   overflow: hidden;
 }
 
+.item-color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dashboard-task-check {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-success);
+  cursor: pointer;
+}
+
 .item-subject-pill {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   flex-shrink: 0;
-  letter-spacing: 0.01em;
 }
 
 .item-title {
@@ -325,7 +299,7 @@
 }
 
 .dashboard-list-item.overdue {
-  border-color: rgba(225, 29, 72, 0.35);
+  border-color: rgba(225, 29, 72, 0.3);
   background: var(--color-danger-bg);
 }
 
@@ -371,7 +345,6 @@
   font-size: 13.5px;
 }
 
-/* Mobile Optimizations */
 @media (max-width: 860px) {
   .dashboard-summary {
     grid-template-columns: 1fr;

@@ -5,10 +5,12 @@ import '../styles/layout.css';
 import SubjectCard from '../components/subjects/SubjectCard';
 import SubjectForm from '../components/subjects/SubjectForm';
 import { getSubjects, createSubject, deleteSubject } from '../api/subjects';
+import { getTasks } from '../api/tasks';
 import './SubjectsPage.css';
 
 function SubjectsPage() {
   const [subjects, setSubjects] = useState([]);
+  const [taskStats, setTaskStats] = useState({});
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -16,6 +18,19 @@ function SubjectsPage() {
     try {
       const data = await getSubjects();
       setSubjects(data);
+
+      const entries = await Promise.all(
+        data.map(async (subject) => {
+          try {
+            const tasks = await getTasks(subject.id);
+            const completed = tasks.filter((t) => t.status === 'completed').length;
+            return [subject.id, { total: tasks.length, completed }];
+          } catch {
+            return [subject.id, { total: 0, completed: 0 }];
+          }
+        })
+      );
+      setTaskStats(Object.fromEntries(entries));
     } catch (err) {
       console.error(err);
     } finally {
@@ -30,6 +45,7 @@ function SubjectsPage() {
   const handleAdd = async (name, color) => {
     const newSubject = await createSubject(name, color);
     setSubjects((prev) => [newSubject, ...prev]);
+    setTaskStats((prev) => ({ ...prev, [newSubject.id]: { total: 0, completed: 0 } }));
   };
 
   const handleDelete = async (id) => {
@@ -43,8 +59,8 @@ function SubjectsPage() {
       <div className="page-layout">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="page-content">
-          <h1 className="subjects-heading">Subjects</h1>
-          <p className="subjects-subtitle">Manage your subjects</p>
+          <h1 className="subjects-heading">Courses</h1>
+          <p className="subjects-subtitle">Organize your active courses and track task progress</p>
 
           <SubjectForm onAdd={handleAdd} />
 
@@ -52,12 +68,17 @@ function SubjectsPage() {
             <p>Loading...</p>
           ) : subjects.length === 0 ? (
             <p className="subjects-empty">
-              No subjects yet — add one above to get started.
+              No courses yet — add one above to get started.
             </p>
           ) : (
             <div className="subjects-grid">
               {subjects.map((subject) => (
-                <SubjectCard key={subject.id} subject={subject} onDelete={handleDelete} />
+                <SubjectCard
+                  key={subject.id}
+                  subject={subject}
+                  progress={taskStats[subject.id]}
+                  onDelete={handleDelete}
+                />
               ))}
             </div>
           )}

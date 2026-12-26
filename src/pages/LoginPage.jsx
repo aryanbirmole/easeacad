@@ -9,9 +9,10 @@ function LoginPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    password: ''
+    password: '',
   });
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
@@ -24,6 +25,7 @@ function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setNotice('');
     setLoading(true);
 
     try {
@@ -35,7 +37,7 @@ function LoginPage() {
         await registerUser(formData.name, formData.email, formData.password);
         setIsLogin(true);
         setFormData({ name: '', email: '', password: '' });
-        setError('Account created! Please log in.');
+        setNotice('Account created. You can log in now.');
       }
     } catch (err) {
       const message = err.response?.data?.message || 'Something went wrong';
@@ -45,15 +47,25 @@ function LoginPage() {
     }
   };
 
+  const toggleMode = () => {
+    setIsLogin((prev) => !prev);
+    setError('');
+    setNotice('');
+  };
+
   return (
     <div className="auth-container">
       <div className="auth-card">
+        <div className="auth-brand">
+          <div className="auth-logo">EA</div>
+        </div>
         <h1 className="auth-title">EaseAcad</h1>
         <p className="auth-subtitle">
-          {isLogin ? 'Welcome back' : 'Create your account'}
+          {isLogin ? 'Sign in to your study workspace' : 'Create your student account'}
         </p>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && <p className="auth-error" role="alert">{error}</p>}
+        {notice && <p className="auth-success" role="status">{notice}</p>}
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {!isLogin && (
@@ -104,9 +116,9 @@ function LoginPage() {
 
         <p className="auth-toggle">
           {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
-          <span onClick={() => setIsLogin(!isLogin)}>
+          <button type="button" className="auth-toggle-btn" onClick={toggleMode}>
             {isLogin ? 'Sign Up' : 'Log In'}
-          </span>
+          </button>
         </p>
       </div>
     </div>

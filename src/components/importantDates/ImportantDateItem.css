@@ -16,23 +16,6 @@
   border-color: var(--color-border);
 }
 
-.date-item.item-date-milestone-overdue {
-  border-left: 3px solid var(--color-danger);
-}
-
-.date-item.item-date-milestone-today {
-  border-left: 3px solid var(--color-accent-orange);
-}
-
-.date-item.item-date-milestone-soon,
-.date-item.item-date-milestone-week {
-  border-left: 3px solid var(--color-accent-purple);
-}
-
-.date-item.item-date-milestone-done {
-  border-left: 3px solid var(--color-success);
-}
-
 .date-item.completed {
   opacity: 0.65;
 }

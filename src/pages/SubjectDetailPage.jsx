@@ -45,6 +45,7 @@ function SubjectDetailPage() {
   const [dateModalOpen, setDateModalOpen] = useState(false);
   const [editingDate, setEditingDate] = useState(null);
   const [taskActionError, setTaskActionError] = useState('');
+  const [activeTab, setActiveTab] = useState('all');
   const taskToggleRequests = useRef(new Set());
 
   const fetchData = async () => {
@@ -151,6 +152,7 @@ function SubjectDetailPage() {
   };
 
   const groupedNotes = groupByTag(notes);
+  const completedTasksCount = tasks.filter((t) => t.status === 'completed').length;
 
   return (
     <div>
@@ -163,7 +165,7 @@ function SubjectDetailPage() {
             onClick={() => navigate('/subjects')}
           >
             <Icon name="arrowLeft" size={16} />
-            Back to Subjects
+            Back to Courses
           </button>
 
           {loading ? (
@@ -173,73 +175,96 @@ function SubjectDetailPage() {
               <div
                 className="subject-detail-hero"
                 style={{
-                  borderLeftColor: subject.color || 'var(--color-ui-accent-primary)',
-                  background: `linear-gradient(135deg, ${subject.color || 'var(--color-ui-accent-primary)'}12 0%, transparent 70%)`
+                  borderTopColor: subject.color || 'var(--color-ui-accent-primary)',
+                  background: `linear-gradient(180deg, ${subject.color || 'var(--color-ui-accent-primary)'}0d 0%, var(--card-bg) 100%)`,
                 }}
               >
                 <div className="subject-detail-hero-info">
-                  <div className="subject-detail-hero-badge">
+                  <div className="subject-detail-title-row">
                     <span
                       className="subject-hero-dot"
                       style={{ backgroundColor: subject.color || 'var(--color-ui-accent-primary)' }}
                     />
-                    <span
-                      className="subject-hero-type"
-                      style={{ color: subject.color || 'var(--color-ui-accent-primary)' }}
+                    <h1 className="subject-detail-heading">{subject.name}</h1>
+                  </div>
+                  <p className="subject-detail-meta">
+                    {notes.length} {notes.length === 1 ? 'note' : 'notes'} · {completedTasksCount}/{tasks.length} tasks done · {dates.length} {dates.length === 1 ? 'date' : 'dates'}
+                  </p>
+                </div>
+
+                <div className="subject-tabs" role="tablist" aria-label="Course sections">
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'notes', label: `Notes (${notes.length})` },
+                    { id: 'tasks', label: `Tasks (${tasks.length})` },
+                    { id: 'dates', label: `Dates (${dates.length})` },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === tab.id}
+                      className={`subject-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                      onClick={() => setActiveTab(tab.id)}
                     >
-                      Course Workspace
-                    </span>
-                  </div>
-                  <h1 className="subject-detail-heading">{subject.name}</h1>
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="notes-section">
-                <div className="notes-header">
-                  <h2>Notes</h2>
-                  <button
-                    className="add-note-btn"
-                    onClick={() => setShowAddModal(true)}
-                  >
-                    <Icon name="plus" size={16} />
-                    <span>Add Note</span>
-                  </button>
-                </div>
-
-                {notes.length === 0 ? (
-                  <div className="notes-empty-state">
-                    <p>No notes yet — click Add Note to create your first lecture or study note.</p>
+              {(activeTab === 'all' || activeTab === 'notes') && (
+                <div className="notes-section">
+                  <div className="notes-header">
+                    <h2>Notes</h2>
+                    <button
+                      className="add-note-btn"
+                      onClick={() => setShowAddModal(true)}
+                    >
+                      <Icon name="plus" size={16} />
+                      <span>Add Note</span>
+                    </button>
                   </div>
-                ) : (
-                  Object.entries(groupedNotes).map(([section, sectionNotes]) => (
-                    <div key={section} className="notes-group">
-                      <h3 className="notes-group-title">
-                        {section}
-                      </h3>
-                      {sectionNotes.map((note) => (
-                        <NoteCard key={note.id} note={note} onClick={setActiveNote} />
-                      ))}
+
+                  {notes.length === 0 ? (
+                    <div className="notes-empty-state">
+                      <p>No notes yet — click Add Note to create your first lecture or study note.</p>
                     </div>
-                  ))
-                )}
-              </div>
+                  ) : (
+                    Object.entries(groupedNotes).map(([section, sectionNotes]) => (
+                      <div key={section} className="notes-group">
+                        <h3 className="notes-group-title">
+                          {section}
+                        </h3>
+                        {sectionNotes.map((note) => (
+                          <NoteCard key={note.id} note={note} onClick={setActiveNote} />
+                        ))}
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
 
-              <TasksSection
-                tasks={tasks}
-                onToggle={handleToggleTask}
-                onDelete={handleDeleteTask}
-                onEdit={handleEditTask}
-                onAddClick={() => { setEditingTask(null); setTaskModalOpen(true); }}
-                actionError={taskActionError}
-              />
+              {(activeTab === 'all' || activeTab === 'tasks') && (
+                <TasksSection
+                  tasks={tasks}
+                  onToggle={handleToggleTask}
+                  onDelete={handleDeleteTask}
+                  onEdit={handleEditTask}
+                  onAddClick={() => { setEditingTask(null); setTaskModalOpen(true); }}
+                  actionError={taskActionError}
+                />
+              )}
 
-              <ImportantDatesSection
-                dates={dates}
-                onToggle={handleToggleDate}
-                onDelete={handleDeleteDate}
-                onEdit={handleEditDate}
-                onAddClick={() => { setEditingDate(null); setDateModalOpen(true); }}
-              />
+              {(activeTab === 'all' || activeTab === 'dates') && (
+                <ImportantDatesSection
+                  dates={dates}
+                  onToggle={handleToggleDate}
+                  onDelete={handleDeleteDate}
+                  onEdit={handleEditDate}
+                  onAddClick={() => { setEditingDate(null); setDateModalOpen(true); }}
+                />
+              )}
             </>
           ) : (
             <p style={{ color: 'var(--color-text-muted)', fontSize: '14px' }}>

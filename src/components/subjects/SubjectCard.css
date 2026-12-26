@@ -18,7 +18,7 @@
 }
 
 .subject-card-stripe {
-  height: 4px;
+  height: 3px;
   width: 100%;
 }
 
@@ -26,27 +26,33 @@
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .subject-card-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 10px;
 }
 
-.subject-card-pill {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 9px;
-  border-radius: 9999px;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
+.subject-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.subject-card-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .subject-card-name {
   margin: 0;
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--color-text-main);
   line-height: 1.35;
@@ -58,27 +64,32 @@
   color: var(--subject-color, var(--color-text-main));
 }
 
-.subject-card-footer {
+.subject-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subject-progress-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border-subtle);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--color-text-muted);
-  transition: color 0.14s ease;
 }
 
-.subject-card:hover .subject-card-footer {
-  color: var(--subject-color, var(--color-primary));
+.subject-progress-track {
+  height: 5px;
+  width: 100%;
+  background-color: var(--color-hover-bg);
+  border-radius: 9999px;
+  overflow: hidden;
 }
 
-.subject-card-arrow {
-  transition: transform 0.14s ease;
-}
-
-.subject-card:hover .subject-card-arrow {
-  transform: translateX(3px);
+.subject-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.2s ease;
 }
 
 .subject-card-delete {
@@ -89,14 +100,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   padding: 0;
+  flex-shrink: 0;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .subject-card-delete:hover {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
+}
+
+@media (max-width: 640px) {
+  .subject-card-delete {
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px 0 0;
+  }
 }

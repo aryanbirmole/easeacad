@@ -16,22 +16,6 @@
   border-color: var(--color-border);
 }
 
-.task-item.item-task-due-overdue {
-  border-left: 3px solid var(--color-danger);
-}
-
-.task-item.item-task-due-today {
-  border-left: 3px solid var(--color-accent-orange);
-}
-
-.task-item.item-task-due-soon {
-  border-left: 3px solid var(--color-ui-accent-primary);
-}
-
-.task-item.item-task-due-done {
-  border-left: 3px solid var(--color-success);
-}
-
 .task-item.completed {
   opacity: 0.65;
 }

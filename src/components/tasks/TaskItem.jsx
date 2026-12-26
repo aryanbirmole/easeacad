@@ -2,7 +2,7 @@ import Icon from '../common/Icon';
 import './TaskItem.css';
 
 function getDueInfo(dueDateString, isCompleted) {
-  if (isCompleted) return { label: 'Done ✓', className: 'task-due-done' };
+  if (isCompleted) return { label: 'Done', className: 'task-due-done' };
   if (!dueDateString) return null;
   const target = new Date(dueDateString);
   const today = new Date();
@@ -20,7 +20,7 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
   const dueInfo = getDueInfo(task.due_date, isCompleted);
 
   return (
-    <div className={`task-item ${isCompleted ? 'completed' : ''} ${dueInfo?.className ? `item-${dueInfo.className}` : ''}`}>
+    <div className={`task-item ${isCompleted ? 'completed' : ''}`}>
       <input
         type="checkbox"
         className="task-item-checkbox"
@@ -42,7 +42,7 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
         aria-label={`Delete ${task.title}`}
         title="Delete task"
         onClick={() => {
-          if (window.confirm("Delete this task?")) {
+          if (window.confirm('Delete this task?')) {
             onDelete(task.id);
           }
         }}

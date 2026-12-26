@@ -2,17 +2,20 @@ import { useNavigate } from 'react-router-dom';
 import Icon from '../common/Icon';
 import './SubjectCard.css';
 
-function SubjectCard({ subject, onDelete }) {
+function SubjectCard({ subject, progress, onDelete }) {
   const navigate = useNavigate();
 
   const handleDelete = (e) => {
-    e.stopPropagation(); // don't trigger navigation when clicking delete
+    e.stopPropagation();
     if (window.confirm(`Delete "${subject.name}"? This cannot be undone.`)) {
       onDelete(subject.id);
     }
   };
 
   const subjectColor = subject.color || 'var(--color-ui-accent-primary)';
+  const total = progress?.total || 0;
+  const completed = progress?.completed || 0;
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   return (
     <div
@@ -26,20 +29,14 @@ function SubjectCard({ subject, onDelete }) {
       <div
         className="subject-card-content"
         style={{
-          background: `linear-gradient(180deg, ${subjectColor}0d 0%, transparent 50%)`
+          background: `linear-gradient(180deg, ${subjectColor}0c 0%, transparent 45%)`,
         }}
       >
         <div className="subject-card-header">
-          <span
-            className="subject-card-pill"
-            style={{
-              color: subjectColor,
-              backgroundColor: `${subjectColor}16`,
-              borderColor: `${subjectColor}38`,
-            }}
-          >
-            Course
-          </span>
+          <div className="subject-card-title-row">
+            <span className="subject-card-dot" style={{ backgroundColor: subjectColor }} />
+            <h3 className="subject-card-name">{subject.name}</h3>
+          </div>
           <button
             className="subject-card-delete"
             onClick={handleDelete}
@@ -49,10 +46,18 @@ function SubjectCard({ subject, onDelete }) {
             <Icon name="trash" size={14} />
           </button>
         </div>
-        <h3 className="subject-card-name">{subject.name}</h3>
-        <div className="subject-card-footer">
-          <span className="subject-card-view">View Course</span>
-          <span className="subject-card-arrow">→</span>
+
+        <div className="subject-card-progress">
+          <div className="subject-progress-meta">
+            <span>{total === 0 ? 'No tasks yet' : `${completed} of ${total} tasks done`}</span>
+            {total > 0 && <span className="font-mono">{percent}%</span>}
+          </div>
+          <div className="subject-progress-track">
+            <div
+              className="subject-progress-fill"
+              style={{ width: `${percent}%`, backgroundColor: subjectColor }}
+            />
+          </div>
         </div>
       </div>
     </div>

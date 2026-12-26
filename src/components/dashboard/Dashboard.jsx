@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getDashboardStats, getUpcoming, getThisWeek } from '../../api/dashboard';
 import { getSubjects } from '../../api/subjects';
+import { updateTask } from '../../api/tasks';
 import Icon from '../common/Icon';
 import './Dashboard.css';
 
@@ -22,7 +23,7 @@ function formatDueDate(dateString) {
 
   const diffDays = Math.round((due - today) / (1000 * 60 * 60 * 24));
 
-  if (diffDays === 0) return '⏳ Due today';
+  if (diffDays === 0) return 'Due today';
   if (diffDays === 1) return 'Due tomorrow';
   if (diffDays > 1) return `Due in ${diffDays} days`;
   const overdueDays = Math.abs(diffDays);
@@ -37,7 +38,7 @@ function formatDateDistance(dateString) {
 
   const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
 
-  if (diffDays === 0) return '📅 Today';
+  if (diffDays === 0) return 'Today';
   if (diffDays === 1) return 'Tomorrow';
   if (diffDays > 1) return `In ${diffDays} days`;
   const pastDays = Math.abs(diffDays);
@@ -56,11 +57,10 @@ function Dashboard() {
 
   const [greeting] = useState(() => {
     const messages = [
-      `Welcome back, ${user?.name || 'there'}! Here is your study overview.`,
+      `Welcome back, ${user?.name || 'there'}. Here is your study overview.`,
       "Here is what's on your agenda today.",
-      "Ready to dive into your courses?",
-      "Here is your week at a glance.",
-      `Hey ${user?.name || 'there'}, hope studying goes smoothly today!`,
+      'Ready to dive into your courses?',
+      'Here is your week at a glance.',
     ];
     return messages[Math.floor(Math.random() * messages.length)];
   });
@@ -98,6 +98,32 @@ function Dashboard() {
 
   const getSubjectColor = (id, fallback) => subjectColors[id] || fallback || '#3985c6';
 
+  const handleCompleteTask = async (e, task) => {
+    e.stopPropagation();
+    const prevTasks = thisWeek.tasks;
+    const prevStats = stats;
+
+    setThisWeek((prev) => ({
+      ...prev,
+      tasks: prev.tasks.filter((t) => t.id !== task.id),
+    }));
+    setStats((prev) => ({
+      ...prev,
+      pending_tasks: Math.max(0, prev.pending_tasks - 1),
+      overdue_tasks: isOverdue(task.due_date)
+        ? Math.max(0, prev.overdue_tasks - 1)
+        : prev.overdue_tasks,
+    }));
+
+    try {
+      await updateTask(task.id, { status: 'completed' });
+    } catch (err) {
+      console.error(err);
+      setThisWeek((prev) => ({ ...prev, tasks: prevTasks }));
+      setStats(prevStats);
+    }
+  };
+
   if (loading) {
     return (
       <div className="dashboard-loading">
@@ -120,9 +146,7 @@ function Dashboard() {
         <p className="dashboard-subtitle">{greeting}</p>
       </header>
 
-      {/* Dynamic Collegiate Summary Stat Cards */}
       <div className="dashboard-summary">
-        {/* COURSES CARD */}
         <div
           className="summary-card card-courses"
           onClick={() => navigate('/subjects')}
@@ -137,13 +161,8 @@ function Dashboard() {
           </div>
           <p className="summary-card-count count-courses">{stats.total_subjects}</p>
           <span className="summary-card-status">Enrolled courses</span>
-          <div className="summary-card-action">
-            <span>Manage courses</span>
-            <span className="action-arrow">→</span>
-          </div>
         </div>
 
-        {/* TASKS CARD */}
         <div className="summary-card card-tasks" role="region" aria-label="Pending Tasks">
           <div className="summary-card-header">
             <span className="summary-card-label">Pending Tasks</span>
@@ -153,43 +172,32 @@ function Dashboard() {
           </div>
           <p className="summary-card-count count-tasks">{stats.pending_tasks}</p>
           <span className="summary-card-status">Assignments to complete</span>
-          <div className="summary-card-action">
-            <span>View assignments</span>
-            <span className="action-arrow">→</span>
-          </div>
         </div>
 
-        {/* OVERDUE CARD */}
         <div
           className={`summary-card card-overdue ${stats.overdue_tasks > 0 ? 'card-warning' : 'card-success'}`}
           role="region"
           aria-label="Overdue Tasks"
         >
           <div className="summary-card-header">
-            <span className="summary-card-label">Overdue Alert</span>
+            <span className="summary-card-label">Overdue</span>
             <div className="summary-card-icon icon-overdue">
               <Icon name={stats.overdue_tasks > 0 ? 'alertTriangle' : 'check'} size={17} />
             </div>
           </div>
           <p className="summary-card-count count-overdue">{stats.overdue_tasks}</p>
           <span className="summary-card-status">
-            {stats.overdue_tasks > 0 ? 'Requires attention' : 'All caught up! 🎉'}
+            {stats.overdue_tasks > 0 ? 'Requires attention' : 'All caught up'}
           </span>
-          <div className="summary-card-action">
-            <span>{stats.overdue_tasks > 0 ? 'Resolve backlog' : 'Great pace'}</span>
-            <span className="action-arrow">→</span>
-          </div>
         </div>
       </div>
 
-      {/* Upcoming Deadlines */}
       <div className="dashboard-upcoming">
         <div className="dashboard-section-header">
           <div>
             <h2>Upcoming Deadlines</h2>
-            <p className="section-description">Milestones and deadlines approaching in the next 7 days</p>
+            <p className="section-description">Milestones and exams in the next 7 days</p>
           </div>
-          <span className="section-badge">Next 7 days</span>
         </div>
 
         {upcoming.length === 0 ? (
@@ -205,16 +213,16 @@ function Dashboard() {
                 <li
                   key={date.id}
                   className={`dashboard-list-item ${overdue ? 'overdue' : ''}`}
-                  style={{ borderLeftColor: color }}
                   onClick={() => navigate(`/subjects/${date.subject_id}`)}
                 >
                   <div className="item-main">
+                    <span className="item-color-dot" style={{ backgroundColor: color }} />
                     <span
                       className="item-subject-pill"
                       style={{
                         color: color,
                         backgroundColor: `${color}14`,
-                        borderColor: `${color}35`,
+                        borderColor: `${color}30`,
                       }}
                     >
                       {date.subject_name}
@@ -231,12 +239,11 @@ function Dashboard() {
         )}
       </div>
 
-      {/* This Week */}
       <div className="dashboard-this-week">
         <div className="dashboard-section-header">
           <div>
             <h2>This Week</h2>
-            <p className="section-description">Your weekly schedule of tasks and important dates</p>
+            <p className="section-description">Tasks and important dates due within 7 days</p>
           </div>
         </div>
 
@@ -254,16 +261,22 @@ function Dashboard() {
                 <li
                   key={task.id}
                   className={`dashboard-list-item ${overdue ? 'overdue' : ''}`}
-                  style={{ borderLeftColor: color }}
                   onClick={() => navigate(`/subjects/${task.subject_id}`)}
                 >
                   <div className="item-main">
+                    <input
+                      type="checkbox"
+                      className="dashboard-task-check"
+                      aria-label={`Complete ${task.title}`}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => handleCompleteTask(e, task)}
+                    />
                     <span
                       className="item-subject-pill"
                       style={{
                         color: color,
                         backgroundColor: `${color}14`,
-                        borderColor: `${color}35`,
+                        borderColor: `${color}30`,
                       }}
                     >
                       {task.subject_name}
@@ -293,16 +306,16 @@ function Dashboard() {
                 <li
                   key={date.id}
                   className={`dashboard-list-item ${overdue ? 'overdue' : ''}`}
-                  style={{ borderLeftColor: color }}
                   onClick={() => navigate(`/subjects/${date.subject_id}`)}
                 >
                   <div className="item-main">
+                    <span className="item-color-dot" style={{ backgroundColor: color }} />
                     <span
                       className="item-subject-pill"
                       style={{
                         color: color,
                         backgroundColor: `${color}14`,
-                        borderColor: `${color}35`,
+                        borderColor: `${color}30`,
                       }}
                     >
                       {date.subject_name}
