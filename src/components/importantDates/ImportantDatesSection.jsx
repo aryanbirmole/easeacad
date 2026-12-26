@@ -1,4 +1,5 @@
 import Icon from '../common/Icon';
+import EmptyState from '../common/EmptyState';
 import ImportantDateItem from './ImportantDateItem';
 import './ImportantDatesSection.css';
 
@@ -11,9 +12,13 @@ function ImportantDatesSection({ dates, onToggle, onDelete, onEdit, onAddClick }
       </div>
 
       {dates.length === 0 ? (
-        <p>No important dates yet.</p>
+        <EmptyState
+          variant="dates"
+          title="No exam or milestone dates"
+          description="Track mid-sems, practical vivas, and project demos so they appear on your 7-day radar and calendar."
+        />
       ) : (
-        dates.map(date => (
+        dates.map((date) => (
           <ImportantDateItem
             key={date.id}
             date={date}

@@ -1,5 +1,6 @@
 import { groupTasks } from '../../utils/groupTasks';
 import Icon from '../common/Icon';
+import EmptyState from '../common/EmptyState';
 import TaskItem from './TaskItem';
 import './TasksSection.css';
 
@@ -8,7 +9,7 @@ function TaskGroup({ label, tasks, onToggle, onDelete, onEdit }) {
   return (
     <div className="task-group">
       <h3 className={`task-group-label task-group-label--${label.toLowerCase().replace(/\s+/g, '-')}`}>{label}</h3>
-      {tasks.map(task => (
+      {tasks.map((task) => (
         <TaskItem key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} onEdit={onEdit} />
       ))}
     </div>
@@ -27,7 +28,11 @@ function TasksSection({ tasks, onToggle, onDelete, onEdit, onAddClick, actionErr
       {actionError && <p className="task-action-error" role="alert">{actionError}</p>}
 
       {tasks.length === 0 ? (
-        <p>No tasks yet.</p>
+        <EmptyState
+          variant="tasks"
+          title="No assignments queued"
+          description="Add a task here or batch-enter multiple items using Shift+Enter."
+        />
       ) : (
         <>
           <TaskGroup label="Overdue" tasks={overdue} onToggle={onToggle} onDelete={onDelete} onEdit={onEdit} />

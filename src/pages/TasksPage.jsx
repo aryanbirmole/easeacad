@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '../components/common/Navbar';
 import Sidebar from '../components/common/Sidebar';
+import EmptyState from '../components/common/EmptyState';
 import { getSubjects } from '../api/subjects';
 import { getTasks, updateTask } from '../api/tasks';
 import { useToast } from '../context/ToastContext';
@@ -129,7 +130,11 @@ function TasksPage() {
               <div className="skeleton-row" />
             </div>
           ) : filteredTasks.length === 0 ? (
-            <p className="tasks-page-empty">No tasks match this filter.</p>
+            <EmptyState
+              variant="tasks"
+              title="No assignments in this filter"
+              description="Switch filters above or add a due-dated task from any course or your Dashboard quick capture."
+            />
           ) : (
             <ul className="global-tasks-list">
               {filteredTasks.map((task) => {

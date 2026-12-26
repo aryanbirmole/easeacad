@@ -17,6 +17,7 @@ import TaskFormModal from '../components/tasks/TaskFormModal';
 import { getImportantDates, updateImportantDate, deleteImportantDate } from '../api/importantDates';
 import ImportantDatesSection from '../components/importantDates/ImportantDatesSection';
 import ImportantDateFormModal from '../components/importantDates/ImportantDateFormModal';
+import EmptyState from '../components/common/EmptyState';
 import { useToast } from '../context/ToastContext';
 
 function groupByTag(notes) {
@@ -247,9 +248,11 @@ function SubjectDetailPage() {
                   </div>
 
                   {notes.length === 0 ? (
-                    <div className="notes-empty-state">
-                      <p>No notes yet — click Add Note to create your first lecture or study note.</p>
-                    </div>
+                    <EmptyState
+                      variant="notes"
+                      title="No lecture notes yet"
+                      description="Capture class summaries, formulas, or reference links—spacing and line breaks stay intact."
+                    />
                   ) : (
                     Object.entries(groupedNotes).map(([section, sectionNotes]) => (
                       <div key={section} className="notes-group">

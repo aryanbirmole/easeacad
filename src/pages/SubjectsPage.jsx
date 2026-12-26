@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '../components/common/Navbar';
 import Sidebar from '../components/common/Sidebar';
 import Icon from '../components/common/Icon';
+import EmptyState from '../components/common/EmptyState';
 import '../styles/layout.css';
 import SubjectForm from '../components/subjects/SubjectForm';
 import { getSubjects, createSubject, deleteSubject } from '../api/subjects';
@@ -101,9 +102,11 @@ function SubjectsPage() {
               <div className="skeleton-row" />
             </div>
           ) : subjects.length === 0 ? (
-            <p className="subjects-empty">
-              No courses yet — add one above to get started.
-            </p>
+            <EmptyState
+              variant="courses"
+              title="No active courses this semester"
+              description="Add a course above with its accent color to organize lecture notes, assignments, and exam dates."
+            />
           ) : (
             <div className="subjects-showcase-layout">
               <ul className="subjects-minimal-list">
