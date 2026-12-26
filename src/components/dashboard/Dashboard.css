@@ -9,6 +9,17 @@
   margin-bottom: 24px;
 }
 
+.dashboard-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-acronym {
+  font-size: 14px;
+}
+
 .dashboard-title {
   margin: 0 0 6px 0;
   font-size: 26px;
@@ -343,6 +354,14 @@
   border: 1px solid var(--color-danger);
   border-radius: var(--radius-md);
   font-size: 13.5px;
+}
+
+.dashboard-scroll-statement {
+  padding: 28px 8px 16px;
+}
+
+.dashboard-statement-text {
+  font-size: clamp(20px, 2.5vw, 28px);
 }
 
 @media (max-width: 860px) {

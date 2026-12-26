@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { getDashboardStats, getUpcoming, getThisWeek } from '../../api/dashboard';
 import { getSubjects } from '../../api/subjects';
 import { updateTask } from '../../api/tasks';
 import Icon from '../common/Icon';
+import AcronymCollapse from '../common/AcronymCollapse';
+import ScrollGradientText from '../common/ScrollGradientText';
 import './Dashboard.css';
 
 function isOverdue(dateString) {
@@ -44,6 +47,16 @@ function formatDateDistance(dateString) {
   const pastDays = Math.abs(diffDays);
   return `${pastDays} day${pastDays === 1 ? '' : 's'} ago`;
 }
+
+const sectionReveal = {
+  hidden: { opacity: 0, y: 24, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -141,17 +154,29 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
-      <header className="dashboard-header">
-        <h1 className="dashboard-title">Dashboard</h1>
+      <motion.header
+        className="dashboard-header"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="dashboard-title-row">
+          <h1 className="dashboard-title">Dashboard</h1>
+          <AcronymCollapse words={['Ease', 'Academic']} className="dashboard-acronym" />
+        </div>
         <p className="dashboard-subtitle">{greeting}</p>
-      </header>
+      </motion.header>
 
       <div className="dashboard-summary">
-        <div
+        <motion.div
           className="summary-card card-courses"
           onClick={() => navigate('/subjects')}
           role="button"
           tabIndex={0}
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.4, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ y: -3 }}
         >
           <div className="summary-card-header">
             <span className="summary-card-label">Active Courses</span>
@@ -161,9 +186,19 @@ function Dashboard() {
           </div>
           <p className="summary-card-count count-courses">{stats.total_subjects}</p>
           <span className="summary-card-status">Enrolled courses</span>
-        </div>
+        </motion.div>
 
-        <div className="summary-card card-tasks" role="region" aria-label="Pending Tasks">
+        <motion.div
+          className="summary-card card-tasks"
+          onClick={() => navigate('/tasks')}
+          role="button"
+          tabIndex={0}
+          aria-label="Pending Tasks"
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ y: -3 }}
+        >
           <div className="summary-card-header">
             <span className="summary-card-label">Pending Tasks</span>
             <div className="summary-card-icon icon-tasks">
@@ -172,12 +207,18 @@ function Dashboard() {
           </div>
           <p className="summary-card-count count-tasks">{stats.pending_tasks}</p>
           <span className="summary-card-status">Assignments to complete</span>
-        </div>
+        </motion.div>
 
-        <div
+        <motion.div
           className={`summary-card card-overdue ${stats.overdue_tasks > 0 ? 'card-warning' : 'card-success'}`}
-          role="region"
+          onClick={() => navigate('/tasks')}
+          role="button"
+          tabIndex={0}
           aria-label="Overdue Tasks"
+          initial={{ opacity: 0, y: 20, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.4, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ y: -3 }}
         >
           <div className="summary-card-header">
             <span className="summary-card-label">Overdue</span>
@@ -189,10 +230,16 @@ function Dashboard() {
           <span className="summary-card-status">
             {stats.overdue_tasks > 0 ? 'Requires attention' : 'All caught up'}
           </span>
-        </div>
+        </motion.div>
       </div>
 
-      <div className="dashboard-upcoming">
+      <motion.div
+        className="dashboard-upcoming"
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <div className="dashboard-section-header">
           <div>
             <h2>Upcoming Deadlines</h2>
@@ -237,9 +284,15 @@ function Dashboard() {
             })}
           </ul>
         )}
-      </div>
+      </motion.div>
 
-      <div className="dashboard-this-week">
+      <motion.div
+        className="dashboard-this-week"
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <div className="dashboard-section-header">
           <div>
             <h2>This Week</h2>
@@ -330,6 +383,13 @@ function Dashboard() {
             })}
           </ul>
         )}
+      </motion.div>
+
+      <div className="dashboard-scroll-statement">
+        <ScrollGradientText
+          className="dashboard-statement-text"
+          text="Consistent daily progress turns overwhelming semesters into calm, predictable weeks."
+        />
       </div>
     </div>
   );
