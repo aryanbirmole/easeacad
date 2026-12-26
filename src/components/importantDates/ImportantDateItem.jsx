@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import Icon from '../common/Icon';
 import './ImportantDateItem.css';
 
@@ -17,10 +19,17 @@ function getMilestoneInfo(dateString, isDone) {
 }
 
 function ImportantDateItem({ date, onToggle, onDelete, onEdit }) {
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const milestoneInfo = getMilestoneInfo(date.event_date, date.is_done);
 
   return (
-    <div className={`date-item ${date.is_done ? 'completed' : ''}`}>
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className={`date-item ${date.is_done ? 'completed' : ''}`}
+    >
       <input
         type="checkbox"
         className="date-checkbox"
@@ -34,22 +43,39 @@ function ImportantDateItem({ date, onToggle, onDelete, onEdit }) {
           {milestoneInfo.label}
         </span>
       )}
-      <button className="date-edit" onClick={() => onEdit(date)} aria-label={`Edit ${date.title}`} title="Edit date">
-        <Icon name="pencil" size={16} />
-      </button>
-      <button
-        className="date-delete"
-        aria-label={`Delete ${date.title}`}
-        title="Delete date"
-        onClick={() => {
-          if (window.confirm('Delete this important date?')) {
-            onDelete(date.id);
-          }
-        }}
-      >
-        <Icon name="close" size={16} />
-      </button>
-    </div>
+      {confirmDelete ? (
+        <div className="date-confirm-group">
+          <button
+            type="button"
+            className="date-confirm-yes"
+            onClick={() => onDelete(date.id)}
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            className="date-confirm-no"
+            onClick={() => setConfirmDelete(false)}
+          >
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <>
+          <button className="date-edit" onClick={() => onEdit(date)} aria-label={`Edit ${date.title}`} title="Edit date">
+            <Icon name="pencil" size={16} />
+          </button>
+          <button
+            className="date-delete"
+            aria-label={`Delete ${date.title}`}
+            title="Delete date"
+            onClick={() => setConfirmDelete(true)}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </>
+      )}
+    </motion.div>
   );
 }
 

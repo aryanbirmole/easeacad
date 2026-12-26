@@ -75,6 +75,7 @@
 }
 
 .subject-tab-btn {
+  position: relative;
   padding: 7px 14px;
   min-height: 36px;
   border: 1px solid transparent;
@@ -88,14 +89,25 @@
 }
 
 .subject-tab-btn:hover {
-  background-color: var(--color-hover-bg);
   color: var(--color-text-main);
 }
 
 .subject-tab-btn.active {
-  background-color: var(--color-primary);
   color: var(--color-on-primary);
   font-weight: 600;
+}
+
+.subject-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  z-index: 0;
+}
+
+.subject-tab-label {
+  position: relative;
+  z-index: 1;
 }
 
 .notes-section {

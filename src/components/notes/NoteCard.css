@@ -22,6 +22,24 @@
   gap: 12px;
 }
 
+.note-card-title-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.note-card-arrow {
+  position: absolute;
+  left: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ui-accent-primary);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .note-card-title {
   font-size: 15.5px;
   font-weight: 600;
@@ -29,6 +47,16 @@
   margin: 0;
   line-height: 1.35;
   letter-spacing: -0.01em;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note-card:hover .note-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.note-card:hover .note-card-title {
+  transform: translateX(20px);
 }
 
 .note-pin-badge {

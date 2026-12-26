@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Navbar from '../components/common/Navbar';
 import Sidebar from '../components/common/Sidebar';
 import Icon from '../components/common/Icon';
@@ -215,7 +216,14 @@ function SubjectDetailPage() {
                       className={`subject-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
                       onClick={() => setActiveTab(tab.id)}
                     >
-                      {tab.label}
+                      {activeTab === tab.id && (
+                        <motion.span
+                          layoutId="subject-tab-pill"
+                          className="subject-tab-pill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="subject-tab-label">{tab.label}</span>
                     </button>
                   ))}
                 </div>

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import Icon from '../common/Icon';
 import './TaskItem.css';
 
@@ -16,11 +18,18 @@ function getDueInfo(dueDateString, isCompleted) {
 }
 
 function TaskItem({ task, onToggle, onDelete, onEdit }) {
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const isCompleted = task.status === 'completed';
   const dueInfo = getDueInfo(task.due_date, isCompleted);
 
   return (
-    <div className={`task-item ${isCompleted ? 'completed' : ''}`}>
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className={`task-item ${isCompleted ? 'completed' : ''}`}
+    >
       <input
         type="checkbox"
         className="task-item-checkbox"
@@ -34,22 +43,39 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
           {dueInfo.label}
         </span>
       )}
-      <button className="task-edit" onClick={() => onEdit(task)} aria-label={`Edit ${task.title}`} title="Edit task">
-        <Icon name="pencil" size={16} />
-      </button>
-      <button
-        className="task-delete"
-        aria-label={`Delete ${task.title}`}
-        title="Delete task"
-        onClick={() => {
-          if (window.confirm('Delete this task?')) {
-            onDelete(task.id);
-          }
-        }}
-      >
-        <Icon name="close" size={16} />
-      </button>
-    </div>
+      {confirmDelete ? (
+        <div className="inline-confirm-group">
+          <button
+            type="button"
+            className="inline-confirm-yes"
+            onClick={() => onDelete(task.id)}
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            className="inline-confirm-no"
+            onClick={() => setConfirmDelete(false)}
+          >
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <>
+          <button className="task-edit" onClick={() => onEdit(task)} aria-label={`Edit ${task.title}`} title="Edit task">
+            <Icon name="pencil" size={16} />
+          </button>
+          <button
+            className="task-delete"
+            aria-label={`Delete ${task.title}`}
+            title="Delete task"
+            onClick={() => setConfirmDelete(true)}
+          >
+            <Icon name="close" size={16} />
+          </button>
+        </>
+      )}
+    </motion.div>
   );
 }
 

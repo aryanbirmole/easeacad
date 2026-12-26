@@ -75,6 +75,35 @@
   border-color: var(--color-border);
 }
 
+.date-confirm-group {
+  grid-area: edit / edit / delete / delete;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: end;
+}
+
+.date-confirm-yes,
+.date-confirm-no {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.date-confirm-yes {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.date-confirm-no {
+  background-color: var(--color-hover-bg);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
 .date-checkbox {
   grid-area: check;
   appearance: none;
