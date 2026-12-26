@@ -26,6 +26,17 @@ function Sidebar({ isOpen, onClose }) {
   const [timerNotice, setTimerNotice] = useState('');
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (!timerRunning) return undefined;
     const interval = setInterval(() => {
       setTimerSeconds((prev) => {

@@ -1,12 +1,34 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import SubjectsPage from './pages/SubjectsPage';
 import SubjectDetailPage from './pages/SubjectDetailPage';
 import TasksPage from './pages/TasksPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+
+function RouteMetadata() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const titles = {
+      '/login': 'Sign In — EaseAcad',
+      '/dashboard': 'Dashboard — EaseAcad',
+      '/subjects': 'Courses — EaseAcad',
+      '/tasks': 'All Tasks — EaseAcad',
+    };
+    if (pathname.startsWith('/subjects/')) {
+      document.title = 'Course Workspace — EaseAcad';
+    } else {
+      document.title = titles[pathname] || 'Page Not Found — EaseAcad';
+    }
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   const { user } = useAuth();
@@ -14,6 +36,7 @@ function App() {
   return (
     <ToastProvider>
       <BrowserRouter>
+        <RouteMetadata />
         <Routes>
           <Route path="/" element={<Navigate to={user ? '/dashboard' : '/login'} />} />
           <Route path="/login" element={<LoginPage />} />
@@ -49,7 +72,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to={user ? '/dashboard' : '/login'} replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </ToastProvider>

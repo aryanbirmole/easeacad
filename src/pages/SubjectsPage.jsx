@@ -6,9 +6,11 @@ import SubjectCard from '../components/subjects/SubjectCard';
 import SubjectForm from '../components/subjects/SubjectForm';
 import { getSubjects, createSubject, deleteSubject } from '../api/subjects';
 import { getTasks } from '../api/tasks';
+import { useToast } from '../context/ToastContext';
 import './SubjectsPage.css';
 
 function SubjectsPage() {
+  const { showToast } = useToast();
   const [subjects, setSubjects] = useState([]);
   const [taskStats, setTaskStats] = useState({});
   const [loading, setLoading] = useState(true);
@@ -46,11 +48,18 @@ function SubjectsPage() {
     const newSubject = await createSubject(name, color);
     setSubjects((prev) => [newSubject, ...prev]);
     setTaskStats((prev) => ({ ...prev, [newSubject.id]: { total: 0, completed: 0 } }));
+    showToast('Course added', 'success');
   };
 
   const handleDelete = async (id) => {
-    await deleteSubject(id);
-    setSubjects((prev) => prev.filter((s) => s.id !== id));
+    try {
+      await deleteSubject(id);
+      setSubjects((prev) => prev.filter((s) => s.id !== id));
+      showToast('Course deleted', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Could not delete course.', 'error');
+    }
   };
 
   return (

@@ -85,13 +85,30 @@
   cursor: not-allowed;
 }
 
+.subject-form-error {
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
 @media (max-width: 640px) {
   .subject-form {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .subject-form input {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .subject-form-colors {
     justify-content: center;
+  }
+
+  .subject-form-submit {
+    min-height: 44px;
   }
 }

@@ -19,6 +19,14 @@
   gap: 10px;
 }
 
+.navbar-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
 .navbar-logo-badge {
   width: 32px;
   height: 32px;
@@ -305,5 +313,9 @@
 
   .navbar-search-icon {
     left: 10px;
+  }
+
+  .navbar-search-kbd {
+    display: none;
   }
 }

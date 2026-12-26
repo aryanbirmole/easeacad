@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { searchAll } from '../../api/search';
 import { getSubjects } from '../../api/subjects';
@@ -124,10 +124,12 @@ function Navbar({ onMenuClick }) {
         <button className="hamburger-btn" type="button" onClick={onMenuClick} aria-label="Open navigation menu">
           <Icon name="menu" />
         </button>
-        <div className="navbar-logo-badge">
-          <span>EA</span>
-        </div>
-        <span className="navbar-title">EaseAcad</span>
+        <Link to="/" className="navbar-brand-link">
+          <div className="navbar-logo-badge">
+            <span>EA</span>
+          </div>
+          <span className="navbar-title">EaseAcad</span>
+        </Link>
       </div>
 
       <div className="navbar-search-wrapper">
