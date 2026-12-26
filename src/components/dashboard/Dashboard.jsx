@@ -7,7 +7,6 @@ import { getDashboardStats, getUpcoming, getThisWeek } from '../../api/dashboard
 import { getSubjects } from '../../api/subjects';
 import { getTasks, createTask, updateTask } from '../../api/tasks';
 import { getNotes } from '../../api/notes';
-import ScrollGradientText from '../common/ScrollGradientText';
 import './Dashboard.css';
 
 function toDateKey(dateInput) {
@@ -467,28 +466,28 @@ function Dashboard() {
           </div>
         </motion.section>
 
-        <div className="bento-side-stack">
+        <div className="bento-right-cluster">
           <motion.section
             className="bento-tile bento-pinned"
             style={{ backgroundColor: 'var(--pastel-lavender)' }}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.36, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="bento-tile-header">
               <div>
                 <h2>Pinned Notes</h2>
-                <p className="bento-tile-sub">Quick reference across your courses</p>
+                <p className="bento-tile-sub">Quick reference across courses</p>
               </div>
               <span className="font-mono bento-count-badge">{pinnedNotes.length} pinned</span>
             </div>
 
             {pinnedNotes.length === 0 ? (
               <div className="bento-empty">
-                Pin key formulas or summaries inside any course to surface them here.
+                Pin key notes inside any course to surface them here.
               </div>
             ) : (
-              <div className="pinned-notes-list">
+              <div className="pinned-notes-grid">
                 {pinnedNotes.map((note) => {
                   const color = note.subject_color || '#8054b8';
                   return (
@@ -514,107 +513,101 @@ function Dashboard() {
             )}
           </motion.section>
 
-          <motion.section
-            className="bento-tile bento-progress"
-            style={{ backgroundColor: 'var(--pastel-amber)' }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="bento-tile-header">
-              <div>
-                <h2>Course Completion</h2>
-                <p className="bento-tile-sub">Progress based on completed tasks</p>
+          <div className="bento-bottom-pair">
+            <motion.section
+              className="bento-tile bento-progress"
+              style={{ backgroundColor: 'var(--pastel-amber)' }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="bento-tile-header">
+                <div>
+                  <h2>Completion</h2>
+                  <p className="bento-tile-sub">Course tasks done</p>
+                </div>
+                <button type="button" className="bento-link-btn" onClick={() => navigate('/subjects')}>
+                  Courses
+                </button>
               </div>
-              <button type="button" className="bento-link-btn" onClick={() => navigate('/subjects')}>
-                All courses
-              </button>
-            </div>
 
-            {subjects.length === 0 ? (
-              <div className="bento-empty">Add your first course to track semester progress.</div>
-            ) : (
-              <div className="course-bars-list">
-                {subjects.slice(0, 4).map((subj) => {
-                  const prog = courseProgress[subj.id] || { total: 0, completed: 0 };
-                  const pct = prog.total > 0 ? Math.round((prog.completed / prog.total) * 100) : 0;
-                  const color = subj.color || '#3985c6';
-                  return (
-                    <button
-                      key={subj.id}
-                      type="button"
-                      className="course-bar-row"
-                      onClick={() => navigate(`/subjects/${subj.id}`)}
-                    >
-                      <div className="course-bar-meta">
-                        <span className="course-bar-name">{subj.name}</span>
-                        <span className="font-mono course-bar-pct">
-                          {prog.total === 0 ? '0 tasks' : `${pct}%`}
-                        </span>
-                      </div>
-                      <div className="course-bar-track">
-                        <div className="course-bar-fill" style={{ width: `${pct}%`, backgroundColor: color }} />
-                      </div>
-                    </button>
-                  );
-                })}
+              {subjects.length === 0 ? (
+                <div className="bento-empty">Add a course to track progress.</div>
+              ) : (
+                <div className="course-bars-list">
+                  {subjects.slice(0, 4).map((subj) => {
+                    const prog = courseProgress[subj.id] || { total: 0, completed: 0 };
+                    const pct = prog.total > 0 ? Math.round((prog.completed / prog.total) * 100) : 0;
+                    const color = subj.color || '#3985c6';
+                    return (
+                      <button
+                        key={subj.id}
+                        type="button"
+                        className="course-bar-row"
+                        onClick={() => navigate(`/subjects/${subj.id}`)}
+                      >
+                        <div className="course-bar-meta">
+                          <span className="course-bar-name">{subj.name}</span>
+                          <span className="font-mono course-bar-pct">
+                            {prog.total === 0 ? '0' : `${pct}%`}
+                          </span>
+                        </div>
+                        <div className="course-bar-track">
+                          <div className="course-bar-fill" style={{ width: `${pct}%`, backgroundColor: color }} />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </motion.section>
+
+            <motion.section
+              className="bento-tile bento-milestones"
+              style={{ backgroundColor: stats.overdue_tasks > 0 ? 'var(--pastel-pink)' : 'var(--pastel-sage)' }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="bento-tile-header">
+                <div>
+                  <h2>Exam Radar</h2>
+                  <p className="bento-tile-sub">
+                    {stats.overdue_tasks > 0
+                      ? `${stats.overdue_tasks} overdue`
+                      : 'On track'}
+                  </p>
+                </div>
+                <button type="button" className="bento-link-btn" onClick={() => navigate('/calendar')}>
+                  Calendar
+                </button>
               </div>
-            )}
-          </motion.section>
 
-          <motion.section
-            className="bento-tile bento-milestones"
-            style={{ backgroundColor: stats.overdue_tasks > 0 ? 'var(--pastel-pink)' : 'var(--pastel-sage)' }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="bento-tile-header">
-              <div>
-                <h2>Exam & Overdue Radar</h2>
-                <p className="bento-tile-sub">
-                  {stats.overdue_tasks > 0
-                    ? `${stats.overdue_tasks} overdue tasks need attention`
-                    : 'No overdue backlog right now'}
-                </p>
-              </div>
-              <button type="button" className="bento-link-btn" onClick={() => navigate('/calendar')}>
-                Calendar
-              </button>
-            </div>
-
-            {upcoming.length === 0 ? (
-              <div className="bento-empty">No upcoming exams or milestones in the next 7 days.</div>
-            ) : (
-              <ul className="bento-agenda-list">
-                {upcoming.map((date) => {
-                  const color = getSubjectColor(date.subject_id, date.subject_color);
-                  return (
-                    <li
-                      key={date.id}
-                      className="bento-agenda-row"
-                      onClick={() => navigate(`/subjects/${date.subject_id}`)}
-                    >
-                      <div className="agenda-row-left">
-                        <span className="agenda-dot" style={{ backgroundColor: color }} />
-                        <span className="agenda-title">{date.title}</span>
-                      </div>
-                      <span className="agenda-due">{formatDateDistance(date.event_date)}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </motion.section>
+              {upcoming.length === 0 ? (
+                <div className="bento-empty">No milestones in next 7 days.</div>
+              ) : (
+                <ul className="bento-agenda-list bento-compact-list">
+                  {upcoming.slice(0, 4).map((date) => {
+                    const color = getSubjectColor(date.subject_id, date.subject_color);
+                    return (
+                      <li
+                        key={date.id}
+                        className="bento-agenda-row"
+                        onClick={() => navigate(`/subjects/${date.subject_id}`)}
+                      >
+                        <div className="agenda-row-left">
+                          <span className="agenda-dot" style={{ backgroundColor: color }} />
+                          <span className="agenda-title">{date.title}</span>
+                        </div>
+                        <span className="agenda-due">{formatDateDistance(date.event_date)}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </motion.section>
+          </div>
         </div>
-      </div>
-
-      <div className="dashboard-scroll-statement">
-        <ScrollGradientText
-          className="dashboard-statement-text"
-          text={`${stats.total_subjects} courses organized · ${stats.pending_tasks} tasks remaining · stay steady one session at a time.`}
-        />
       </div>
     </div>
   );

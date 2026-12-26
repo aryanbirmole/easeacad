@@ -17,6 +17,16 @@
   position: relative;
 }
 
+.page-content--dashboard {
+  padding: 20px 28px;
+}
+
+@media (max-width: 768px) {
+  .page-content--dashboard {
+    padding: 16px;
+  }
+}
+
 .hamburger-btn {
   display: none;
   align-items: center;

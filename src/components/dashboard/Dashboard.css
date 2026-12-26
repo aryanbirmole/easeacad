@@ -5,21 +5,23 @@
   color: var(--color-text-main);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
 .bento-brief-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .brief-left {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
+  min-width: 0;
 }
 
 .brief-kicker {
@@ -31,7 +33,7 @@
 
 .brief-headline {
   margin: 0;
-  font-size: clamp(22px, 2.8vw, 30px);
+  font-size: clamp(19px, 2.1vw, 24px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -42,8 +44,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 6px;
+  gap: 6px;
+  padding: 5px;
   border-radius: var(--radius-lg);
   background-color: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -52,31 +54,31 @@
 
 .quick-capture-bar select,
 .quick-capture-bar input {
-  min-height: 36px;
-  padding: 6px 10px;
+  min-height: 34px;
+  padding: 5px 9px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg);
   color: var(--color-text-main);
   color-scheme: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   outline: none;
 }
 
 .quick-capture-bar input[type="text"] {
-  min-width: 180px;
+  min-width: 155px;
 }
 
 .quick-capture-bar button {
-  min-height: 36px;
-  padding: 6px 14px;
+  min-height: 34px;
+  padding: 5px 13px;
   border: none;
   border-radius: var(--radius-sm);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -88,15 +90,23 @@
 
 .bento-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: stretch;
 }
 
-.bento-side-stack {
+.bento-right-cluster {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  min-width: 0;
+}
+
+.bento-bottom-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  flex: 1;
 }
 
 .bento-tile {
@@ -104,43 +114,57 @@
   border: 1px solid var(--card-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
-  padding: 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
+  min-height: 0;
+}
+
+.bento-radar {
+  min-height: 0;
+}
+
+.radar-agenda-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .bento-tile-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .bento-tile-header h2 {
-  margin: 0 0 2px 0;
-  font-size: 16px;
+  margin: 0 0 1px 0;
+  font-size: 15px;
   font-weight: 700;
   color: var(--color-text-main);
 }
 
 .bento-tile-sub {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 
 .radar-all-btn,
 .bento-link-btn {
-  padding: 5px 11px;
-  min-height: 30px;
+  padding: 4px 10px;
+  min-height: 28px;
   border-radius: 9999px;
   border: 1px solid var(--color-border);
   background-color: var(--card-bg);
   color: var(--color-text-main);
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -161,16 +185,17 @@
 .week-strip-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .week-day-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 10px 4px;
-  min-height: 64px;
+  gap: 2px;
+  padding: 7px 4px;
+  min-height: 54px;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg);
@@ -190,20 +215,20 @@
 }
 
 .week-day-name {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   color: var(--color-text-muted);
 }
 
 .week-day-num {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .week-day-dots {
   display: flex;
   gap: 3px;
-  min-height: 6px;
+  min-height: 5px;
 }
 
 .week-dot {
@@ -213,8 +238,8 @@
 }
 
 .bento-subhead {
-  margin: 4px 0 8px 0;
-  font-size: 11.5px;
+  margin: 4px 0 6px 0;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -227,16 +252,16 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .bento-agenda-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  min-height: 44px;
-  padding: 9px 12px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 10px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -252,14 +277,14 @@
 .agenda-row-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   flex: 1;
 }
 
 .agenda-check {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   margin: 0;
   flex-shrink: 0;
   accent-color: var(--color-success);
@@ -267,14 +292,14 @@
 }
 
 .agenda-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .agenda-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--color-text-main);
   overflow: hidden;
@@ -290,19 +315,19 @@
 }
 
 .agenda-course-pill {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
 }
 
 .agenda-due {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--color-text-muted);
   background-color: var(--color-hover-bg);
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
 }
@@ -312,18 +337,25 @@
   background-color: var(--color-danger-bg);
 }
 
-.pinned-notes-list,
+.pinned-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+}
+
 .course-bars-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  overflow-y: auto;
 }
 
 .pinned-note-item,
 .course-bar-row {
   width: 100%;
   text-align: left;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: var(--radius-md);
   border: 1px solid var(--card-border);
   background-color: var(--card-bg);
@@ -344,7 +376,7 @@
 
 .pinned-note-title,
 .course-bar-name {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--color-text-main);
   overflow: hidden;
@@ -354,14 +386,14 @@
 
 .pinned-note-course,
 .course-bar-pct {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .pinned-note-excerpt {
   margin: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--color-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -383,21 +415,13 @@
 }
 
 .bento-empty {
-  padding: 14px;
+  padding: 12px;
   border-radius: var(--radius-md);
   background-color: var(--card-bg);
   border: 1px dashed var(--color-border);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--color-text-muted);
   text-align: center;
-}
-
-.dashboard-scroll-statement {
-  padding: 20px 4px 12px;
-}
-
-.dashboard-statement-text {
-  font-size: clamp(20px, 2.5vw, 28px);
 }
 
 .load-error {
@@ -409,13 +433,45 @@
   font-size: 13.5px;
 }
 
-@media (max-width: 960px) {
+@media (min-width: 1024px) {
+  .dashboard {
+    height: calc(100svh - 105px);
+    min-height: 520px;
+  }
+
+  .bento-grid {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .bento-right-cluster {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .bento-pinned {
+    flex: 0 1 auto;
+    max-height: 44%;
+  }
+
+  .bento-bottom-pair {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1023px) {
   .bento-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
+  .bento-bottom-pair,
+  .pinned-notes-grid {
+    grid-template-columns: 1fr;
+  }
+
   .quick-capture-bar {
     width: 100%;
     box-sizing: border-box;

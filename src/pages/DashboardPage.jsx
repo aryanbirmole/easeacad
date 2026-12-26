@@ -11,7 +11,7 @@ function DashboardPage() {
       <Navbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
       <div className="page-layout">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="page-content">
+        <div className="page-content page-content--dashboard">
           <Dashboard />
         </div>
       </div>
