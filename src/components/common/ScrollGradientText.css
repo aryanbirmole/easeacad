@@ -1,0 +1,17 @@
+.scroll-gradient-text {
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.scroll-gradient-word {
+  display: inline;
+  color: var(--color-text-muted);
+  background-image: linear-gradient(90deg, #4d9b62 0%, #16a34a 100%);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

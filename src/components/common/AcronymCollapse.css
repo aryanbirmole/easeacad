@@ -1,0 +1,28 @@
+.acronym-collapse {
+  display: inline-flex;
+  align-items: baseline;
+  cursor: pointer;
+  user-select: none;
+}
+
+.acronym-word {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.acronym-initial {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.acronym-collapse.is-collapsed .acronym-initial {
+  color: var(--color-ui-accent-primary);
+}
+
+.acronym-rest {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}

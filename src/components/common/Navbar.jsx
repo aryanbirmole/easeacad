@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { searchAll } from '../../api/search';
 import { getSubjects } from '../../api/subjects';
@@ -9,13 +10,52 @@ import Icon from './Icon';
 import '../../styles/layout.css';
 import './Navbar.css';
 
+const NAV_ITEMS = [
+  { to: '/dashboard', label: 'Dashboard', meta: 'Overview & agenda' },
+  { to: '/subjects', label: 'Courses', meta: 'Notes, tasks & dates' },
+  { to: '/tasks', label: 'All Tasks', meta: 'Cross-course tracker' },
+];
+
+const drawerContainerVariants = {
+  hidden: { opacity: 0, y: '-100%' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.36,
+      ease: [0.22, 1, 0.36, 1],
+      when: 'beforeChildren',
+      staggerChildren: 0.06,
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: '-100%',
+    transition: {
+      duration: 0.24,
+      ease: [0.4, 0, 1, 1],
+    },
+  },
+};
+
+const drawerLinkVariants = {
+  hidden: { opacity: 0, y: -14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 function Navbar({ onMenuClick }) {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showTopNav, setShowTopNav] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [showChangeName, setShowChangeName] = useState(false);
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState(null);
@@ -31,6 +71,9 @@ function Navbar({ onMenuClick }) {
         searchInputRef.current?.focus();
         searchInputRef.current?.select();
       } else if (e.key === 'Escape') {
+        if (showTopNav) {
+          setShowTopNav(false);
+        }
         if (showDropdown) {
           setShowDropdown(false);
         }
@@ -43,7 +86,11 @@ function Navbar({ onMenuClick }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [searchQuery, showDropdown]);
+  }, [searchQuery, showDropdown, showTopNav]);
+
+  useEffect(() => {
+    setShowTopNav(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -121,7 +168,7 @@ function Navbar({ onMenuClick }) {
   return (
     <nav className="navbar">
       <div className="navbar-brand-section">
-        <button className="hamburger-btn" type="button" onClick={onMenuClick} aria-label="Open navigation menu">
+        <button className="hamburger-btn" type="button" onClick={onMenuClick} aria-label="Open sidebar">
           <Icon name="menu" />
         </button>
         <Link to="/" className="navbar-brand-link">
@@ -130,6 +177,14 @@ function Navbar({ onMenuClick }) {
           </div>
           <span className="navbar-title">EaseAcad</span>
         </Link>
+        <button
+          type="button"
+          className={`navbar-menu-pill ${showTopNav ? 'is-open' : ''}`}
+          onClick={() => setShowTopNav((prev) => !prev)}
+          aria-expanded={showTopNav}
+        >
+          <span>{showTopNav ? 'Close' : 'Menu'}</span>
+        </button>
       </div>
 
       <div className="navbar-search-wrapper">
@@ -256,6 +311,58 @@ function Navbar({ onMenuClick }) {
       {showChangeName && (
         <ChangeNameModal onClose={() => setShowChangeName(false)} />
       )}
+
+      <AnimatePresence>
+        {showTopNav && (
+          <motion.div
+            className="topnav-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setShowTopNav(false)}
+          >
+            <motion.div
+              className="topnav-sheet"
+              variants={drawerContainerVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="topnav-sheet-header">
+                <span className="topnav-sheet-brand font-mono">EA // WORKSPACE</span>
+                <button
+                  type="button"
+                  className="topnav-close-btn"
+                  onClick={() => setShowTopNav(false)}
+                  aria-label="Close navigation"
+                >
+                  ✕
+                </button>
+              </div>
+              <nav className="topnav-links" aria-label="Primary navigation">
+                {NAV_ITEMS.map((item, idx) => (
+                  <motion.button
+                    key={item.to}
+                    type="button"
+                    variants={drawerLinkVariants}
+                    className={`topnav-link-row ${pathname === item.to ? 'active' : ''}`}
+                    onClick={() => {
+                      setShowTopNav(false);
+                      navigate(item.to);
+                    }}
+                  >
+                    <span className="topnav-link-index font-mono">0{idx + 1}</span>
+                    <span className="topnav-link-label">{item.label}</span>
+                    <span className="topnav-link-meta">{item.meta}</span>
+                  </motion.button>
+                ))}
+              </nav>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
