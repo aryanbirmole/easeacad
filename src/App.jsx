@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import SubjectsPage from './pages/SubjectsPage';
 import SubjectDetailPage from './pages/SubjectDetailPage';
 import TasksPage from './pages/TasksPage';
+import CalendarPage from './pages/CalendarPage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -22,6 +23,7 @@ function RouteMetadata() {
       '/dashboard': 'Dashboard — EaseAcad',
       '/subjects': 'Courses — EaseAcad',
       '/tasks': 'All Tasks — EaseAcad',
+      '/calendar': 'Calendar — EaseAcad',
       '/profile': 'Profile — EaseAcad',
     };
     if (pathname.startsWith('/subjects/')) {
@@ -80,6 +82,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <TasksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/calendar"
+              element={
+                <ProtectedRoute>
+                  <CalendarPage />
                 </ProtectedRoute>
               }
             />
