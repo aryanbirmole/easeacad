@@ -22,8 +22,8 @@ function Navbar({ onMenuClick }) {
   const [isSearching, setIsSearching] = useState(false);
   const [subjectColors, setSubjectColors] = useState({});
   const searchInputRef = useRef(null);
+  const profileRef = useRef(null);
 
-  // Global Ctrl+K / ⌘K and Escape navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -31,6 +31,9 @@ function Navbar({ onMenuClick }) {
         searchInputRef.current?.focus();
         searchInputRef.current?.select();
       } else if (e.key === 'Escape') {
+        if (showDropdown) {
+          setShowDropdown(false);
+        }
         if (document.activeElement === searchInputRef.current || searchQuery) {
           searchInputRef.current?.blur();
           setSearchQuery('');
@@ -40,7 +43,17 @@ function Navbar({ onMenuClick }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [searchQuery]);
+  }, [searchQuery, showDropdown]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setShowDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -93,11 +106,9 @@ function Navbar({ onMenuClick }) {
     color || subjectColors[subjectId] || 'var(--color-text-main)';
 
   const handleLogout = () => {
-    const confirmed = window.confirm('Are you sure you want to log out?');
-    if (confirmed) {
-      logout();
-      navigate('/login');
-    }
+    setShowDropdown(false);
+    logout();
+    navigate('/login');
   };
 
   const hasResults =
@@ -125,7 +136,7 @@ function Navbar({ onMenuClick }) {
           ref={searchInputRef}
           type="text"
           className="navbar-search-input"
-          placeholder="Search courses, notes, assignments... (⌘K)"
+          placeholder="Search courses, notes, assignments..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -191,7 +202,7 @@ function Navbar({ onMenuClick }) {
       </div>
 
       <div className="navbar-profile-area">
-        <div className="navbar-profile-wrapper">
+        <div className="navbar-profile-wrapper" ref={profileRef}>
           <button
             className="navbar-profile"
             type="button"
@@ -207,14 +218,31 @@ function Navbar({ onMenuClick }) {
             <span className="navbar-chevron">▾</span>
           </button>
           {showDropdown && (
-            <div className="navbar-dropdown">
-              <div onClick={() => { setShowChangeName(true); setShowDropdown(false); }}>
+            <div className="navbar-dropdown" role="menu">
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                role="menuitem"
+                onClick={() => { setShowChangeName(true); setShowDropdown(false); }}
+              >
                 Change Name
-              </div>
-              <div onClick={() => { setShowChangePassword(true); setShowDropdown(false); }}>
+              </button>
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                role="menuitem"
+                onClick={() => { setShowChangePassword(true); setShowDropdown(false); }}
+              >
                 Change Password
-              </div>
-              <div className="dropdown-logout" onClick={handleLogout}>Log out</div>
+              </button>
+              <button
+                type="button"
+                className="navbar-dropdown-item dropdown-logout"
+                role="menuitem"
+                onClick={handleLogout}
+              >
+                Log out
+              </button>
             </div>
           )}
         </div>

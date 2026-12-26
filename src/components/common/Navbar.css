@@ -107,41 +107,48 @@
   background-color: var(--card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  min-width: 170px;
+  min-width: 180px;
   box-shadow: var(--shadow-card-hover);
   overflow: hidden;
   z-index: 10;
   padding: 4px;
+  display: flex;
+  flex-direction: column;
 }
 
-.navbar-dropdown div {
-  padding: 9px 12px;
+.navbar-dropdown-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  font: inherit;
+  padding: 10px 12px;
+  min-height: 40px;
   font-size: 13px;
   font-weight: 500;
   color: var(--color-text-main);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.navbar-dropdown div:first-child:hover {
+.navbar-dropdown-item:first-child:hover {
   background-color: var(--color-ui-accent-primary-soft);
   color: var(--color-ui-accent-primary);
 }
 
-.navbar-dropdown div:nth-child(2):hover {
+.navbar-dropdown-item:nth-child(2):hover {
   background-color: var(--color-ui-accent-secondary-soft);
   color: var(--color-ui-accent-secondary);
 }
 
-.navbar-dropdown .dropdown-logout {
+.navbar-dropdown-item.dropdown-logout {
   color: var(--color-danger);
   border-top: 1px solid var(--color-border);
   margin-top: 4px;
-  padding-top: 9px;
+  padding-top: 10px;
 }
 
-.navbar-dropdown .dropdown-logout:hover {
+.navbar-dropdown-item.dropdown-logout:hover {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
 }

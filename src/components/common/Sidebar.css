@@ -56,29 +56,26 @@
 .sidebar-link.active {
   background-color: var(--color-ui-accent-primary-soft);
   color: var(--color-ui-accent-primary);
-  border-left: 3px solid var(--color-ui-accent-primary);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border-radius: var(--radius-md);
   font-weight: 600;
 }
 
 .sidebar-link.active.active-dashboard {
   background-color: var(--color-ui-accent-primary-soft);
-  color: #2563eb;
-  border-left-color: #2563eb;
+  color: var(--color-ui-accent-primary);
 }
 
 .sidebar-link.active.active-dashboard svg {
-  color: #2563eb;
+  color: var(--color-ui-accent-primary);
 }
 
 .sidebar-link.active.active-courses {
   background-color: var(--color-ui-accent-secondary-soft);
-  color: #7c3aed;
-  border-left-color: #7c3aed;
+  color: var(--color-ui-accent-secondary);
 }
 
 .sidebar-link.active.active-courses svg {
-  color: #7c3aed;
+  color: var(--color-ui-accent-secondary);
 }
 
 .sidebar-link.active svg {
@@ -200,9 +197,19 @@
   gap: 4px;
 }
 
+.pomodoro-notice {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 11px;
+  font-weight: 600;
+}
+
 .pomodoro-mode-btn {
   flex: 1;
-  padding: 4px 6px;
+  padding: 6px;
   font-size: 11px;
   font-weight: 500;
   border: 1px solid transparent;
@@ -210,7 +217,6 @@
   background: var(--color-hover-bg);
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .pomodoro-mode-btn.active {

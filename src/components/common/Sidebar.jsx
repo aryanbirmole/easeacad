@@ -19,37 +19,41 @@ function Sidebar({ isOpen, onClose }) {
     day: 'numeric',
   });
 
-  // Pomodoro Focus Timer
   const [timerSeconds, setTimerSeconds] = useState(25 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
-  const [timerMode, setTimerMode] = useState('focus'); // 'focus' | 'break'
+  const [timerMode, setTimerMode] = useState('focus');
   const [showTimer, setShowTimer] = useState(false);
+  const [timerNotice, setTimerNotice] = useState('');
 
   useEffect(() => {
-    let interval = null;
-    if (timerRunning && timerSeconds > 0) {
-      interval = setInterval(() => {
-        setTimerSeconds((prev) => prev - 1);
-      }, 1000);
-    } else if (timerSeconds === 0) {
-      setTimerRunning(false);
-      if (timerMode === 'focus') {
-        alert('🎉 Focus session complete! Take a 5-minute break.');
-        setTimerMode('break');
-        setTimerSeconds(5 * 60);
-      } else {
-        alert('⏰ Break finished! Ready for another focus session?');
-        setTimerMode('focus');
-        setTimerSeconds(25 * 60);
-      }
-    }
+    if (!timerRunning) return undefined;
+    const interval = setInterval(() => {
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          if (timerMode === 'focus') {
+            setTimerMode('break');
+            setTimerNotice('Focus complete. 5m break ready.');
+            return 5 * 60;
+          }
+          setTimerMode('focus');
+          setTimerNotice('Break complete. Ready to focus.');
+          return 25 * 60;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(interval);
-  }, [timerRunning, timerSeconds, timerMode]);
+  }, [timerRunning, timerMode]);
 
-  const toggleTimerRunning = () => setTimerRunning(!timerRunning);
+  const toggleTimerRunning = () => {
+    setTimerNotice('');
+    setTimerRunning((prev) => !prev);
+  };
 
   const resetTimer = () => {
     setTimerRunning(false);
+    setTimerNotice('');
     setTimerSeconds(timerMode === 'focus' ? 25 * 60 : 5 * 60);
   };
 
@@ -64,7 +68,7 @@ function Sidebar({ isOpen, onClose }) {
       <div className={`sidebar-overlay ${isOpen ? 'active' : ''}`} onClick={onClose} />
       <aside className={`sidebar ${isOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-nav">
-          <div className="sidebar-section-title">Academic Space</div>
+          <div className="sidebar-section-title">Workspace</div>
           <NavLink
             to="/dashboard"
             className={({ isActive }) => (isActive ? 'sidebar-link active active-dashboard' : 'sidebar-link')}
@@ -84,13 +88,11 @@ function Sidebar({ isOpen, onClose }) {
         </div>
 
         <div className="sidebar-footer">
-          {/* Today's Date */}
           <div className="sidebar-date-pill" title="Today's Date">
             <Icon name="calendar" size={15} />
             <span className="sidebar-date-text">{todayFormatted}</span>
           </div>
 
-          {/* Pomodoro Focus Timer Widget */}
           <div className="sidebar-pomodoro-wrapper">
             <button
               className={`sidebar-pomodoro-toggle ${showTimer ? 'active' : ''} ${timerRunning ? (timerMode === 'focus' ? 'active-focus' : 'active-break') : ''}`}
@@ -99,31 +101,31 @@ function Sidebar({ isOpen, onClose }) {
               title="Toggle Focus Timer"
             >
               <span className="pomodoro-title-group">
-                <span className="pomodoro-dot" style={{ backgroundColor: timerRunning ? 'var(--color-success)' : 'var(--color-text-muted)' }}></span>
-                <span>Focus Timer</span>
+                <Icon name="clock" size={14} />
+                <span>{timerMode === 'focus' ? 'Focus Timer' : 'Break Timer'}</span>
               </span>
               <span className="sidebar-pomodoro-readout font-mono">{formatTimerTime(timerSeconds)}</span>
             </button>
 
             {showTimer && (
               <div className="sidebar-pomodoro-panel">
+                {timerNotice && <p className="pomodoro-notice">{timerNotice}</p>}
                 <div className="sidebar-pomodoro-modes">
                   <button
                     type="button"
                     className={`pomodoro-mode-btn ${timerMode === 'focus' ? 'active' : ''}`}
-                    onClick={() => { setTimerMode('focus'); setTimerSeconds(25 * 60); setTimerRunning(false); }}
+                    onClick={() => { setTimerMode('focus'); setTimerSeconds(25 * 60); setTimerRunning(false); setTimerNotice(''); }}
                   >
                     25m Focus
                   </button>
                   <button
                     type="button"
                     className={`pomodoro-mode-btn ${timerMode === 'break' ? 'active' : ''}`}
-                    onClick={() => { setTimerMode('break'); setTimerSeconds(5 * 60); setTimerRunning(false); }}
+                    onClick={() => { setTimerMode('break'); setTimerSeconds(5 * 60); setTimerRunning(false); setTimerNotice(''); }}
                   >
                     5m Break
                   </button>
                 </div>
-
                 <div className="sidebar-pomodoro-controls">
                   <button
                     type="button"
@@ -132,7 +134,13 @@ function Sidebar({ isOpen, onClose }) {
                   >
                     {timerRunning ? 'Pause' : 'Start'}
                   </button>
-                  <button type="button" className="pomodoro-reset-btn" onClick={resetTimer} title="Reset Timer">
+                  <button
+                    type="button"
+                    className="pomodoro-reset-btn"
+                    onClick={resetTimer}
+                    title="Reset Timer"
+                    aria-label="Reset Timer"
+                  >
                     ↺
                   </button>
                 </div>
@@ -140,7 +148,6 @@ function Sidebar({ isOpen, onClose }) {
             )}
           </div>
 
-          {/* Theme Mode Button */}
           <button className="sidebar-theme-btn" type="button" onClick={handleThemeToggle}>
             <Icon name={isDark ? 'sun' : 'moon'} size={16} />
             <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
