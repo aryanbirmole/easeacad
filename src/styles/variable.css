@@ -13,13 +13,19 @@
   --color-on-primary: #ffffff;
   --color-focus: #3b82f6;
 
-  --color-text-main: #1e1e24;
-  --color-text-muted: #71717a;
-  --color-border: #e4e4e7;
-  --color-border-subtle: #f4f4f5;
-  --color-bg: #fbfbfa;
-  --color-hover-bg: #f4f4f5;
+  --color-text-main: #18181b;
+  --color-text-muted: #6b6b73;
+  --color-border: #e4e2dc;
+  --color-border-subtle: #efede8;
+  --color-bg: #f7f5f0;
+  --color-hover-bg: #efede7;
   --color-white: #ffffff;
+
+  --pastel-lavender: #ede9fe;
+  --pastel-pink: #fce7f3;
+  --pastel-amber: #fef3c7;
+  --pastel-sage: #dcfce7;
+  --pastel-blue: #dbeafe;
 
   /* Card Surfaces & Shadows */
   --card-bg: #ffffff;
@@ -127,4 +133,10 @@
   --color-ui-accent-tertiary-soft: rgba(74, 222, 128, 0.15);
 
   --color-overlay: rgba(0, 0, 0, 0.65);
+
+  --pastel-lavender: rgba(167, 139, 250, 0.16);
+  --pastel-pink: rgba(244, 114, 182, 0.16);
+  --pastel-amber: rgba(251, 191, 36, 0.16);
+  --pastel-sage: rgba(74, 222, 128, 0.16);
+  --pastel-blue: rgba(96, 165, 250, 0.16);
 }
