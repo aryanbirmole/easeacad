@@ -10,6 +10,7 @@
   justify-content: center;
   z-index: 1000;
   padding: 16px;
+  animation: modalOverlayIn 0.16s ease forwards;
 }
 
 .modal-content.note-modal,
@@ -25,6 +26,27 @@
   padding: 24px 28px;
   position: relative;
   box-sizing: border-box;
+  animation: modalCardIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal-card {

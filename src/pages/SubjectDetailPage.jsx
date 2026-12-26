@@ -178,7 +178,11 @@ function SubjectDetailPage() {
           </button>
 
           {loading ? (
-            <p>Loading...</p>
+            <div className="skeleton-list" aria-label="Loading course">
+              <div className="skeleton-row" style={{ height: '108px' }} />
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+            </div>
           ) : subject ? (
             <>
               <div

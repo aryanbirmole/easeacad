@@ -99,3 +99,32 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.skeleton-row {
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--color-hover-bg) 25%,
+    var(--color-border-subtle) 50%,
+    var(--color-hover-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.3s ease infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -95,7 +95,11 @@ function SubjectsPage() {
           <SubjectForm onAdd={handleAdd} />
 
           {loading ? (
-            <p className="subjects-empty">Loading courses...</p>
+            <div className="skeleton-list" aria-label="Loading courses">
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+            </div>
           ) : subjects.length === 0 ? (
             <p className="subjects-empty">
               No courses yet — add one above to get started.

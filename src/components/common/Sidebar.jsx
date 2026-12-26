@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import Icon from './Icon';
 import './Sidebar.css';
 
@@ -74,6 +75,10 @@ function Sidebar({ isOpen, onClose }) {
     return `${m}:${s}`;
   };
 
+  const totalModeSeconds = timerMode === 'focus' ? 25 * 60 : 5 * 60;
+  const timerProgress = Math.max(0, Math.min(1, 1 - timerSeconds / totalModeSeconds));
+  const ringCircumference = 43.98;
+
   return (
     <>
       <div className={`sidebar-overlay ${isOpen ? 'active' : ''}`} onClick={onClose} />
@@ -120,51 +125,73 @@ function Sidebar({ isOpen, onClose }) {
               title="Toggle Focus Timer"
             >
               <span className="pomodoro-title-group">
-                <Icon name="clock" size={14} />
+                <svg width="18" height="18" viewBox="0 0 18 18" className="pomodoro-ring" aria-hidden="true">
+                  <circle cx="9" cy="9" r="7" fill="none" stroke="var(--color-border)" strokeWidth="2" />
+                  <circle
+                    cx="9"
+                    cy="9"
+                    r="7"
+                    fill="none"
+                    stroke={timerMode === 'focus' ? 'var(--color-success)' : 'var(--color-accent-orange)'}
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringCircumference * (1 - timerProgress)}
+                    transform="rotate(-90 9 9)"
+                  />
+                </svg>
                 <span>{timerMode === 'focus' ? 'Focus Timer' : 'Break Timer'}</span>
               </span>
               <span className="sidebar-pomodoro-readout font-mono">{formatTimerTime(timerSeconds)}</span>
             </button>
 
-            {showTimer && (
-              <div className="sidebar-pomodoro-panel">
-                {timerNotice && <p className="pomodoro-notice">{timerNotice}</p>}
-                <div className="sidebar-pomodoro-modes">
-                  <button
-                    type="button"
-                    className={`pomodoro-mode-btn ${timerMode === 'focus' ? 'active' : ''}`}
-                    onClick={() => { setTimerMode('focus'); setTimerSeconds(25 * 60); setTimerRunning(false); setTimerNotice(''); }}
-                  >
-                    25m Focus
-                  </button>
-                  <button
-                    type="button"
-                    className={`pomodoro-mode-btn ${timerMode === 'break' ? 'active' : ''}`}
-                    onClick={() => { setTimerMode('break'); setTimerSeconds(5 * 60); setTimerRunning(false); setTimerNotice(''); }}
-                  >
-                    5m Break
-                  </button>
-                </div>
-                <div className="sidebar-pomodoro-controls">
-                  <button
-                    type="button"
-                    className={`pomodoro-action-btn ${timerRunning ? 'pause' : 'start'}`}
-                    onClick={toggleTimerRunning}
-                  >
-                    {timerRunning ? 'Pause' : 'Start'}
-                  </button>
-                  <button
-                    type="button"
-                    className="pomodoro-reset-btn"
-                    onClick={resetTimer}
-                    title="Reset Timer"
-                    aria-label="Reset Timer"
-                  >
-                    ↺
-                  </button>
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {showTimer && (
+                <motion.div
+                  className="sidebar-pomodoro-panel"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {timerNotice && <p className="pomodoro-notice">{timerNotice}</p>}
+                  <div className="sidebar-pomodoro-modes">
+                    <button
+                      type="button"
+                      className={`pomodoro-mode-btn ${timerMode === 'focus' ? 'active' : ''}`}
+                      onClick={() => { setTimerMode('focus'); setTimerSeconds(25 * 60); setTimerRunning(false); setTimerNotice(''); }}
+                    >
+                      25m Focus
+                    </button>
+                    <button
+                      type="button"
+                      className={`pomodoro-mode-btn ${timerMode === 'break' ? 'active' : ''}`}
+                      onClick={() => { setTimerMode('break'); setTimerSeconds(5 * 60); setTimerRunning(false); setTimerNotice(''); }}
+                    >
+                      5m Break
+                    </button>
+                  </div>
+                  <div className="sidebar-pomodoro-controls">
+                    <button
+                      type="button"
+                      className={`pomodoro-action-btn ${timerRunning ? 'pause' : 'start'}`}
+                      onClick={toggleTimerRunning}
+                    >
+                      {timerRunning ? 'Pause' : 'Start'}
+                    </button>
+                    <button
+                      type="button"
+                      className="pomodoro-reset-btn"
+                      onClick={resetTimer}
+                      title="Reset Timer"
+                      aria-label="Reset Timer"
+                    >
+                      ↺
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <button className="sidebar-theme-btn" type="button" onClick={handleThemeToggle}>

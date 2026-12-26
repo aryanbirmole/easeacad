@@ -122,7 +122,12 @@ function TasksPage() {
           </div>
 
           {loading ? (
-            <p className="tasks-page-empty">Loading tasks...</p>
+            <div className="skeleton-list" aria-label="Loading tasks">
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+              <div className="skeleton-row" />
+            </div>
           ) : filteredTasks.length === 0 ? (
             <p className="tasks-page-empty">No tasks match this filter.</p>
           ) : (
