@@ -85,15 +85,15 @@
 
   --color-text-main: #f4f4f5;
   --color-text-muted: #a1a1aa;
-  --color-border: #27272a;
-  --color-border-subtle: #1f1f23;
-  --color-bg: #141416;
-  --color-hover-bg: #222226;
-  --color-white: #1c1c20;
+  --color-border: #27272d;
+  --color-border-subtle: #1f1f24;
+  --color-bg: #111113;
+  --color-hover-bg: #222227;
+  --color-white: #19191d;
 
   /* Card Surfaces & Shadows */
-  --card-bg: #1c1c20;
-  --card-border: #27272a;
+  --card-bg: #19191d;
+  --card-border: #27272d;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
   --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
 

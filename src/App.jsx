@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import SubjectsPage from './pages/SubjectsPage';
 import SubjectDetailPage from './pages/SubjectDetailPage';
 import TasksPage from './pages/TasksPage';
+import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import Preloader from './components/common/Preloader';
@@ -21,6 +22,7 @@ function RouteMetadata() {
       '/dashboard': 'Dashboard — EaseAcad',
       '/subjects': 'Courses — EaseAcad',
       '/tasks': 'All Tasks — EaseAcad',
+      '/profile': 'Profile — EaseAcad',
     };
     if (pathname.startsWith('/subjects/')) {
       document.title = 'Course Workspace — EaseAcad';
@@ -78,6 +80,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <TasksPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
                 </ProtectedRoute>
               }
             />

@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', meta: 'Overview & agenda' },
   { to: '/subjects', label: 'Courses', meta: 'Notes, tasks & dates' },
   { to: '/tasks', label: 'All Tasks', meta: 'Cross-course tracker' },
+  { to: '/profile', label: 'Profile', meta: 'Account & theme' },
 ];
 
 const drawerContainerVariants = {
@@ -276,6 +277,14 @@ function Navbar({ onMenuClick }) {
           </button>
           {showDropdown && (
             <div className="navbar-dropdown" role="menu">
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                role="menuitem"
+                onClick={() => { setShowDropdown(false); navigate('/profile'); }}
+              >
+                Profile & Settings
+              </button>
               <button
                 type="button"
                 className="navbar-dropdown-item"
